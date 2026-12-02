@@ -365,6 +365,24 @@ html:has(#ncm-thanks), body:has(#ncm-thanks) { background: #FFF8E7 !important; }
 }
 
 @keyframes ncmChase { to { background-position: 11.5px -3.5px; } }
+
+@media (min-width: 761px) {
+  #ncm-thanks .hdr { display: none; }
+  #ncm-thanks .ty { padding: 32px 0 16px; }
+  #ncm-thanks .ty-h { max-width: none; font-size: clamp(40px, 4.2vw, 56px); line-height: 1.04; }
+  #ncm-thanks .stage { background: none; padding: 0 0 34px; overflow: visible; }
+  #ncm-thanks .stage-bg, #ncm-thanks .stage::before, #ncm-thanks .stage::after { display: none; }
+  #ncm-thanks .vsl-screen { height: min(calc(100vh - 214px), 800px); min-height: 360px; aspect-ratio: 4 / 5; background-position: 50% 78%; }
+  #ncm-thanks .vsl-screen video { object-position: 50% 78%; }
+  #ncm-thanks .next { padding-top: 6px; }
+  #ncm-thanks .next-card { max-width: 980px; }
+}
+@media (min-width: 981px) {
+  #ncm-thanks .expect.xp-board { max-width: 980px; }
+  #ncm-thanks .xp-rows { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 30px; align-items: start; }
+  #ncm-thanks .xp-rows li { align-content: start; grid-template-rows: auto 1fr; }
+  #ncm-thanks .xp-rows .stat { align-self: start; }
+}
 </style>
 </head><body>
 <div id="ncm-thanks" class="ncm t2">
