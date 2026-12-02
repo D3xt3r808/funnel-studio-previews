@@ -1,0 +1,310 @@
+<!-- SPEC v1: Marketing Machine booking page in Javier's opt-in register (paper, ink, yellow hard shadows, highlighter, hand notes). Full-width headline + subhead, then the GHL calendar in an ink-framed card ~1080px wide (no nav, no kicker, no sticky). Below: five-part machine row (what the call maps), 3 video testimonials, Johnny host block, compliance footer. Sections <=60px desktop / 44px phone. -->
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book Your Call | The Marketing Machine | The Real Insurance Group</title>
+<meta name="description" content="Book a call with The Real Insurance Group and map out your own Medicare marketing machine.">
+<link rel="preload" href="https://javmartz04-ship-it.github.io/rig-marketing-machine-optin/assets/fonts/InterTight.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Inter Tight';src:url(https://javmartz04-ship-it.github.io/rig-marketing-machine-optin/assets/fonts/InterTight.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Caveat';src:url(https://javmartz04-ship-it.github.io/rig-marketing-machine-optin/assets/fonts/Caveat.woff2) format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(https://javmartz04-ship-it.github.io/rig-marketing-machine-optin/assets/fonts/JetBrainsMono.woff2) format('woff2');font-weight:100 800;font-display:swap}
+:root{
+  --paper:#F6F5F1;--panel:#FFFFFF;--ink:#0B1220;
+  --t1:#0B1220;--t2:#36414F;--t3:#5D6878;--t4:#8B95A3;
+  --line:rgba(11,18,32,.16);--line-2:rgba(11,18,32,.09);
+  --gold:#A9790A;--yellow:#F2B92E;--hl:rgba(246,196,64,.78);--pen:#1F56C4;
+  --blue:#DCE8FB;--cream:#FCEFC4;--green:#DDF1DC;--pink:#F9DDE2;--goldt:#FBE7A8;
+  --sans:'Inter Tight',Inter,system-ui,-apple-system,sans-serif;
+  --hand:'Caveat','Bradley Hand',cursive;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--t1);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.bgCover,.bgCover.bg-fixed{background:var(--paper)!important}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.k{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:10px}
+.k::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 2px var(--ink)}
+.h2{font-weight:700;font-size:clamp(32px,4vw,48px);line-height:1.04;letter-spacing:-.035em;margin-top:14px}
+.lede{color:var(--t2);font-size:18px;max-width:620px;margin-top:14px}
+em.mk{font-style:normal;padding:0 .1em;margin:0 -.04em;border-radius:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+  background:linear-gradient(100deg,rgba(246,196,64,0) .5%,var(--hl) 2%,rgba(246,196,64,.62) 50%,var(--hl) 97%,rgba(246,196,64,0) 99.5%) 0 62%/0% 74% no-repeat;
+  transition:background-size 1.1s var(--ease) .25s}
+em.mk.in{background-size:100% 74%}
+.hand{font-family:var(--hand);font-weight:600;color:var(--pen);line-height:1.1}
+.rv{opacity:0;transform:translateY(22px);filter:blur(6px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
+.rv.in{opacity:1;transform:none;filter:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+
+/* ===== hero ===== */
+main{position:relative}
+.light{position:absolute;left:0;right:0;top:0;height:900px;pointer-events:none;background:radial-gradient(1100px 600px at 12% -10%,#fff,transparent 62%),radial-gradient(800px 500px at 100% 20%,rgba(255,255,255,.7),transparent 60%)}
+.hero{position:relative;padding:40px 0 0}
+.hero .wrap{position:relative;text-align:center}
+.h1{font-weight:700;font-size:clamp(54px,5vw,58px);text-wrap:balance;line-height:1;letter-spacing:-.045em;max-width:980px;margin:0 auto}
+.h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.h1 .ln>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.hero.go .h1 .ln>span{transform:none}
+.hero.go .h1 .ln:nth-child(2)>span{transition-delay:.09s}
+.sub{font-size:19px;color:var(--t2);max-width:720px;margin:14px auto 0}
+.sub b{color:var(--t1);font-weight:650}
+
+/* ===== calendar ===== */
+.book{position:relative;padding:26px 0 60px}
+.cal{position:relative;width:100%;background:#fff;border:2.5px solid var(--ink);border-radius:20px;box-shadow:9px 9px 0 var(--ink);overflow:hidden}
+.cal iframe{display:block;width:100%;border:0}
+.cal-wrap{position:relative;width:min(1080px,100%);margin:0 auto}
+.tag{position:absolute;z-index:3;left:28px;top:-17px;display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);padding:5px 12px 5px 10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;transform:rotate(-2deg)}
+.tag i{width:8px;height:8px;border-radius:50%;background:#1E9E5A;box-shadow:0 0 0 0 rgba(30,158,90,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(30,158,90,0)}100%{box-shadow:0 0 0 0 rgba(30,158,90,0)}}
+
+/* ===== machine (what the call maps) ===== */
+.sec{position:relative;padding:60px 0}
+.mech{background:#fff;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.mech .head{display:grid;grid-template-columns:1fr 400px;align-items:end;gap:48px}
+.parts{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;margin-top:40px}
+.part{position:relative}
+.tile{width:100%;aspect-ratio:1;border:2.5px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);display:flex;align-items:center;justify-content:center;background:#fff;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.part:hover .tile{transform:translate(-3px,-3px) rotate(-2deg);box-shadow:9px 9px 0 var(--ink)}
+.tile svg{width:58%;height:58%;fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.tile svg .f{fill:var(--ink)}.tile svg .f2{fill:rgba(11,18,32,.12)}
+.tile.blue{background:var(--blue)}.tile.yellow{background:var(--cream)}.tile.green{background:var(--green)}.tile.pink{background:var(--pink)}.tile.gold{background:var(--goldt)}
+.tile.dark{background:var(--ink);box-shadow:6px 6px 0 var(--yellow)}.tile.dark svg{stroke:var(--yellow)}
+.part .pn{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--gold);letter-spacing:.14em;margin-top:18px}
+.part h3{font-size:22px;font-weight:700;letter-spacing:-.03em;margin-top:2px}
+.part p{font-size:15px;color:var(--t3);margin-top:2px;line-height:1.45}
+.part .ar{position:absolute;right:-19px;top:calc(50% - 60px);width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:2.6}
+.part:last-child h3{color:var(--gold)}
+
+/* ===== proof videos ===== */
+.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
+.vc{display:flex;flex-direction:column;background:#fff;border:2.5px solid var(--ink);border-radius:18px;box-shadow:7px 7px 0 var(--ink);overflow:hidden}
+.vp{position:relative;aspect-ratio:4/5;background:var(--ink);border-bottom:2.5px solid var(--ink)}
+.vp video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vp .play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:18px;background:linear-gradient(180deg,rgba(11,18,32,0) 45%,rgba(11,18,32,.65));color:#fff;transition:opacity .35s var(--ease)}
+.vp .play i{width:58px;height:58px;border-radius:50%;background:var(--yellow);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);display:grid;place-items:center;transition:transform .3s var(--ease)}
+.vp .play:hover i{transform:scale(1.07)}
+.vp .play i svg{width:22px;height:24px;margin-left:4px;fill:var(--ink)}
+.vp .play span{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.vp.on .play{opacity:0;pointer-events:none}
+.vt{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.vt .tg{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.vt .st{font-size:34px;font-weight:700;letter-spacing:-.045em;line-height:1;margin-top:10px}
+.vt .st small{display:block;font-size:14.5px;letter-spacing:-.01em;font-weight:600;color:var(--t3);margin-top:6px}
+.vt blockquote{color:var(--t2);font-size:15.5px;margin-top:14px}
+.vt blockquote b{color:var(--t1)}
+.vt .who{margin-top:auto;padding-top:14px;border-top:1.5px dashed var(--line);font-family:var(--hand);font-size:25px;color:var(--pen);font-weight:600;line-height:1}
+.vt blockquote+.who{margin-top:16px}
+.vt .who small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--t4);margin-top:4px;font-weight:400}
+
+/* ===== host ===== */
+.host{background:#fff;border-top:1.5px solid var(--ink)}
+.host .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+.photo{position:relative;border:2.5px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:9px 9px 0 var(--ink);transform:rotate(-1.5deg);aspect-ratio:508/495}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo .cap{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);border:1.5px solid var(--ink);border-radius:10px;padding:6px 12px;font-weight:650;font-size:14px}
+.photo .cap small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.bio p{color:var(--t2);margin-top:16px;max-width:580px}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 40px;margin-top:26px;border-top:1.5px solid var(--line);padding-top:18px}
+.facts div b{display:block;font-size:38px;font-weight:700;letter-spacing:-.045em;line-height:1}
+.facts div small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--t3);margin-top:8px}
+
+/* ===== footer ===== */
+footer{border-top:1.5px solid var(--ink);padding:36px 0 40px;text-align:center;background:var(--paper)}
+footer img{height:52px;width:auto;margin:0 auto}
+footer p{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--t4);margin-top:14px;line-height:1.8}
+
+/* ===== responsive ===== */
+@media (max-width:1080px){
+  .mech .head{grid-template-columns:1fr;gap:0}
+  .part .ar{display:none}
+  .parts{gap:16px}
+  .part h3{font-size:19px}
+  .host .grid{gap:40px}
+}
+@media (max-width:900px){
+  .parts{grid-template-columns:repeat(3,1fr);row-gap:30px}
+  .vids{grid-template-columns:1fr 1fr}
+  .vids .vc:last-child{grid-column:1/-1;flex-direction:row}
+  .vids .vc:last-child .vp{width:42%;border-bottom:0;border-right:2.5px solid var(--ink)}
+  .host .grid{grid-template-columns:1fr}
+  .photo{max-width:440px}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 32px)}
+  .hero{padding:26px 0 0}
+  .h1 .ln{display:inline;overflow:visible;padding:0}.h1 .ln>span{display:inline;transform:none;transition:none}
+  .h1{font-size:35px;line-height:1.03}
+  .tag{left:16px;top:-15px;font-size:9.5px}
+  .sub{font-size:18px;margin-top:10px}
+  .book{padding:18px 0 44px}
+  .book .wrap{width:calc(100% - 20px)}
+  .cal{border-width:2px;border-radius:16px;box-shadow:5px 5px 0 var(--ink)}
+  .sec{padding:44px 0}
+  .parts{grid-template-columns:1fr;row-gap:14px;margin-top:28px}
+  .part{display:grid;grid-template-columns:72px 1fr;column-gap:16px;align-items:center}
+  .part .tile{grid-row:1/4;width:72px;border-radius:14px;box-shadow:4px 4px 0 var(--ink);border-width:2px}
+  .part .tile.dark{box-shadow:4px 4px 0 var(--yellow)}
+  .part .tile svg{stroke-width:6}
+  .part .pn{margin-top:0;align-self:end}
+  .part h3{font-size:20px;margin-top:0}
+  .part p{margin-top:0;align-self:start}
+  .vids{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:28px -16px 0;padding:4px 16px 20px;scrollbar-width:none}
+  .vids::-webkit-scrollbar{display:none}
+  .vids .vc,.vids .vc:last-child{flex:0 0 84%;scroll-snap-align:center;box-shadow:5px 5px 0 var(--ink);flex-direction:column}
+  .vids .vc:last-child .vp{width:auto;border-right:0;border-bottom:2.5px solid var(--ink)}
+  .vids .rv{opacity:1;transform:none;filter:none}
+  .swipe{display:block!important;font-size:23px;text-align:right}
+  .facts{gap:0 22px}
+  .facts div b{font-size:30px}
+}
+.swipe{display:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .rv{opacity:1;transform:none;filter:none}
+  .h1 .ln>span{transform:none}
+  em.mk{background-size:100% 74%}
+}
+</style>
+</head>
+<body>
+<main>
+
+<div class="light"></div>
+<section class="hero" id="hero">
+  <div class="wrap">
+    <h1 class="h1">
+      <span class="ln"><span>Fill your calendar every month,</span></span>
+      <span class="ln"><span><em class="mk">not just every AEP.</em></span></span>
+    </h1>
+    <p class="sub">Pick a time below. We'll look at your market, your ads and your follow-up, and <b>show you how we'd build your marketing machine.</b></p>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="cal-wrap">
+    <span class="tag"><i></i>Pick any open day</span>
+    <div class="cal">
+      <iframe src="https://link.brockequities.com/widget/booking/6OTnUxdmMUWLpfPjoAHJ" allow="payment" style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="6OTnUxdmMUWLpfPjoAHJ_1796241637642" title="Book your call"></iframe>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec mech">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="k rv">What we map on the call</span>
+        <h2 class="h2 rv d1">Five parts. We find the one <em class="mk">that's breaking.</em></h2>
+      </div>
+      <p class="lede rv d2">Most agents work on one part, usually the ads. On the call we look at all five, so you know exactly where your clients are leaking out.</p>
+    </div>
+    <div class="parts">
+      <div class="part rv"><div class="tile blue"><svg viewBox="0 0 120 120"><circle cx="56" cy="64" r="38"/><circle cx="56" cy="64" r="24"/><circle class="f" cx="56" cy="64" r="9"/><path d="M56 64L96 24M84 22l12 2 2 12"/></svg></div><p class="pn">01</p><h3>Market</h3><p>Who, exactly, are you going after?</p><svg class="ar" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></div>
+      <div class="part rv d1"><div class="tile pink"><svg viewBox="0 0 120 120"><path d="M18 26h84v54H54L34 98V80H18z"/><path d="M34 44h52M34 60h34"/></svg></div><p class="pn">02</p><h3>Message</h3><p>What makes that person stop and care?</p><svg class="ar" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></div>
+      <div class="part rv d2"><div class="tile yellow"><svg viewBox="0 0 120 120"><path d="M22 50v22h16l40 20V30L38 50z"/><path d="M38 72l7 22h13l-7-22"/><path d="M90 46c6 5 6 25 0 30M98 37c12 10 12 38 0 48"/></svg></div><p class="pn">03</p><h3>Ads</h3><p>How do you run them, and read them?</p><svg class="ar" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></div>
+      <div class="part rv d3"><div class="tile green"><svg viewBox="0 0 120 120"><path d="M18 26h84L70 66v24l-20 10V66z"/><path class="f2" d="M30 38h60L68 62H52z"/></svg></div><p class="pn">04</p><h3>Funnel</h3><p>What happens after they click?</p><svg class="ar" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></div>
+      <div class="part rv d4"><div class="tile gold"><svg viewBox="0 0 120 120"><path d="M60 18v12M60 90v12M18 60h12M90 60h12M30 30l9 9M81 81l9 9M30 90l9-9M81 39l9-9" style="stroke-width:13;stroke-linecap:butt"/><circle cx="60" cy="60" r="30" style="fill:#FBE7A8"/><circle cx="60" cy="60" r="11"/></svg></div><p class="pn">05</p><h3>Backend</h3><p>What turns a lead into money?</p><svg class="ar" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></div>
+      <div class="part rv d5"><div class="tile dark"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="40"/><path d="M73 45c-3-6-26-8-26 4s26 6 26 19-23 12-27 4M60 32v56"/></svg></div><p class="pn">=</p><h3>Clients</h3><p>Every part does its job, every month.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <span class="k rv">What agents say</span>
+    <h2 class="h2 rv d1">Agents who run the machine, <em class="mk">in their words.</em></h2>
+    <div class="vids">
+      <figure class="vc rv">
+        <div class="vp"><video crossorigin="anonymous" src="https://javmartz04-ship-it.github.io/rig-marketing-machine-optin/assets/video/eugene.mp4" poster="https://javmartz04-ship-it.github.io/rig-marketing-machine-optin/assets/video/eugene.jpg" preload="none" playsinline controlslist="nodownload"><track kind="captions" src="https://javmartz04-ship-it.github.io/rig-marketing-machine-optin/assets/video/eugene.vtt" srclang="en" label="English" default></video>
+          <button class="play" aria-label="Play Eugene's video testimonial"><i><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i><span>Watch, 2:38</span></button></div>
+        <div class="vt">
+          <span class="tg">Agency owner, 10+ years</span>
+          <p class="st">300 to 800+<small>applications in a year</small></p>
+          <blockquote>"In 2025 <b>I was able to do over 800 applications.</b> If I was starting from scratch, that'd be the guy I would call."</blockquote>
+          <figcaption class="who">Eugene<small>Agency owner</small></figcaption>
+        </div>
+      </figure>
+      <figure class="vc rv d1">
+        <div class="vp"><video crossorigin="anonymous" src="https://javmartz04-ship-it.github.io/rig-marketing-machine-optin/assets/video/mindy.mp4" poster="https://javmartz04-ship-it.github.io/rig-marketing-machine-optin/assets/video/mindy.jpg" preload="none" playsinline controlslist="nodownload"><track kind="captions" src="https://javmartz04-ship-it.github.io/rig-marketing-machine-optin/assets/video/mindy.vtt" srclang="en" label="English" default></video>
+          <button class="play" aria-label="Play Mindy Baron's video testimonial"><i><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i><span>Watch, 1:50</span></button></div>
+        <div class="vt">
+          <span class="tg">Agent, 10+ years</span>
+          <p class="st">Full calendar<small>outside of open enrollment</small></p>
+          <blockquote>"I'm running Facebook ads, I've added a virtual assistant, and <b>I have a full calendar outside of open enrollment, which never happened before.</b>"</blockquote>
+          <figcaption class="who">Mindy Baron<small>Licensed agent</small></figcaption>
+        </div>
+      </figure>
+      <figure class="vc rv d2">
+        <div class="vp"><video crossorigin="anonymous" src="https://javmartz04-ship-it.github.io/rig-marketing-machine-optin/assets/video/barry.mp4" poster="https://javmartz04-ship-it.github.io/rig-marketing-machine-optin/assets/video/barry.jpg" preload="none" playsinline controlslist="nodownload"><track kind="captions" src="https://javmartz04-ship-it.github.io/rig-marketing-machine-optin/assets/video/barry.vtt" srclang="en" label="English" default></video>
+          <button class="play" aria-label="Play Barry's video testimonial"><i><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></i><span>Watch, 0:55</span></button></div>
+        <div class="vt">
+          <span class="tg">Agency owner, 7 employees</span>
+          <p class="st">Scaled to 50<small>deals a week, up from 20</small></p>
+          <blockquote>"Now I have quantity and I have quality. <b>Everything is absolutely running better than it ever has.</b>"</blockquote>
+          <figcaption class="who">Barry<small>Agency owner</small></figcaption>
+        </div>
+      </figure>
+    </div>
+    <p class="swipe hand">swipe for more</p>
+  </div>
+</section>
+
+<section class="sec host">
+  <div class="wrap grid">
+    <div class="photo rv"><img src="https://javmartz04-ship-it.github.io/rig-marketing-machine-optin/assets/johnny-event.jpg" alt="Johnny Brock presenting to a room of insurance agents" width="1000" height="974" loading="lazy"><span class="cap"><small>Founder &amp; CEO</small>Johnny Brock</span></div>
+    <div class="bio">
+      <span class="k rv">Who's behind it</span>
+      <h2 class="h2 rv d1">Built by an agent who was <em class="mk">in the trenches.</em></h2>
+      <p class="rv d2">Johnny Brock started serving Boomers in 2020, did $137K in his first 15 months, and has submitted more than 4,000 policies since. Now all he does is market, and train agents to market.</p>
+      <div class="facts rv d3">
+        <div><b>$100K+</b><small>Monthly ad spend</small></div>
+        <div><b>4,000+</b><small>Policies submitted</small></div>
+        <div><b>2026</b><small>MedicareCon speaker</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="https://javmartz04-ship-it.github.io/rig-marketing-machine-optin/assets/rig-logo.webp" alt="Real Insurance Group" width="900" height="477" loading="lazy">
+    <p>&copy; 2026 The Real Insurance Group. All rights reserved.<br>Not connected with or endorsed by the United States government or the federal Medicare program.</p>
+  </div>
+</footer>
+
+<script src="https://link.brockequities.com/js/form_embed.js" type="text/javascript"></script>
+<script>
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  document.getElementById('hero').classList.add('go');
+  setTimeout(()=>document.querySelector('.h1 em.mk').classList.add('in'), 500);
+}));
+const io = new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('em.mk').forEach(m=>m.classList.add('in'));
+  io.unobserve(e.target);
+}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const vids=[...document.querySelectorAll('.vp video')];
+document.querySelectorAll('.vp .play').forEach(b=>b.addEventListener('click',()=>{
+  const wrap=b.parentElement, v=wrap.querySelector('video');
+  vids.forEach(o=>{ if(o!==v) o.pause(); });
+  wrap.classList.add('on'); v.controls=true; v.play();
+}));
+vids.forEach(v=>v.addEventListener('play',()=>vids.forEach(o=>{ if(o!==v) o.pause(); })));
+</script>
+</body>
+</html>
