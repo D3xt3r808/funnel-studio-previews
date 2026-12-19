@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<!-- Spec: one-page interactive playbook. Header band (title, guest numbers, sort tally bars) -> filter row (theme chips, bucket filter, search) -> card list of every principle from the transcript (theme, title, what he said, verbatim quote with timestamp link, try-this line, Adopt/Test/Leave buttons, private note) -> "My picks" summary with Copy as Markdown. Picks + notes saved in localStorage. Same file serves Claude artifact and GitHub Pages. -->
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 $1M blueprint playbook</title>
+<meta name="claude:search" content="An interactive playbook of the principles from a 2027 blueprint for a $1M a year connector business with no sales calls: three industries, a live excavation-equipment campaign, opportunity briefs, retention and a human plus AI team. Each principle card shows what was said, a timestamped quote and a next step, and the reader sorts it into Adopt, Test or Leave with a private note. Steel-grey control-panel look with red accents, filters, search and a copyable summary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--ink:light-dark(#0e1012,#eef1f3);--panel:light-dark(#d5dbe0,#22272b);--line:light-dark(#b9c1c8,#363d43);--soft:light-dark(#4a535b,#a9b3bb);--red:#e8251a;--card:light-dark(#ffffff,#1c2023)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(22px,3vw,30px)}
+h3{font-size:19px;line-height:1.2}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--panel)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end}
+.lede{max-width:62ch;color:var(--soft);margin:14px 0 0}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);margin-top:22px;border:1px solid var(--line)}
+.nums div{background:var(--panel);padding:10px 12px}
+.nums b{display:block;font:700 26px/1.1 "Inter Tight",sans-serif}
+.nums span{font-size:13px;color:var(--soft)}
+.note{font-size:13px;color:var(--soft);margin-top:8px}
+.tally{background:var(--ink);color:var(--bg);padding:20px;display:grid;gap:12px}
+.tally h2{font-size:22px}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.5em;align-items:center;gap:10px;font-size:14px}
+.bar{height:14px;background:color-mix(in srgb,var(--bg) 18%,transparent)}
+.bar i{display:block;height:100%;background:var(--bg);transition:width .3s}
+.row.adopt .bar i{background:var(--red)}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.ctl{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.ctl .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;gap:6px;overflow-x:auto;flex:1 1 420px;padding-bottom:2px}
+button,select,input,textarea{font:inherit;color:inherit}
+.chip,.pick,.btn{min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--card);cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select,input[type=search]{min-height:44px;font-size:16px;padding:0 10px;border:1px solid var(--line);background:var(--card)}
+input[type=search]{flex:1 1 180px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+main .wrap{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);padding:18px;display:grid;gap:10px}
+.card.adopt{border-left:6px solid var(--red)}
+.card.test{border-left:6px solid var(--ink)}
+.card.leave{opacity:.62}
+.meta{font-size:13px;color:var(--soft);display:flex;gap:10px;flex-wrap:wrap}
+.card p{margin:0;max-width:70ch}
+blockquote{margin:0;padding:8px 12px;background:var(--panel);font-size:15px}
+blockquote a{font-size:13px;color:var(--soft);margin-left:6px;white-space:nowrap}
+.try{font-weight:500}
+.try::before{content:"Try this: ";color:var(--red);font-weight:600}
+.picks{display:flex;gap:6px;flex-wrap:wrap}
+.pick[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pick.adopt[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+details summary{cursor:pointer;font-size:14px;color:var(--soft);min-height:32px}
+textarea{width:100%;min-height:80px;font-size:16px;padding:8px;border:1px solid var(--line);background:var(--bg)}
+.empty{padding:30px;text-align:center;color:var(--soft)}
+footer{background:var(--panel)}
+footer .wrap{display:grid;gap:14px}
+pre{background:var(--card);border:1px solid var(--line);padding:12px;white-space:pre-wrap;max-height:340px;overflow:auto;font-size:14px;margin:0}
+.btn.main{background:var(--red);color:#fff;border-color:var(--red);font-weight:600}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.nums b{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap top">
+  <div>
+   <h1>The 2027 blueprint to $1M a year</h1>
+   <p class="lede">Every principle from Saad's 2027 blueprint (three industries, a live excavation-equipment campaign, retention, and the human + AI team), one card each. Sort them into Adopt, Test or Leave and keep a note on each. Your picks stay in this browser.</p>
+   <div class="nums">
+    <div><b>$6K</b><span>upfront for 3-6 buyers</span></div>
+    <div><b>4 × $6K</b><span>milestone before scaling</span></div>
+    <div><b>~8</b><span>clients for $1M a year</span></div>
+   </div>
+   <p class="note">Figures as stated in the video. Day 1 result: 2 invoices ($12K) ready in 24 hours, 3-4 ($18-24K) projected in 7 days, not shown collected. Sources: <a href="https://www.youtube.com/watch?v=3RSvpaSglss">YouTube video</a> · <a href="https://peat-bolt-2b9.notion.site/My-2027-Blueprint-To-Build-A-1M-Year-Business-With-Zero-Sales-Calls-438e11be1b3a80bbbd44dfd57318adae">Saad's Notion playbook</a>.</p>
+  </div>
+  <div class="tally" aria-live="polite">
+   <h2>Your sort</h2>
+   <div id="tally"></div>
+  </div>
+ </div>
+</header>
+<nav class="ctl band" style="padding-block:10px">
+ <div class="wrap">
+  <div class="chips" id="chips" role="group" aria-label="Theme"></div>
+  <select id="bucket" aria-label="Show">
+   <option value="all">All cards</option>
+   <option value="none">Unsorted</option>
+   <option value="adopt">Adopt</option>
+   <option value="test">Test</option>
+   <option value="leave">Leave</option>
+  </select>
+  <input type="search" id="q" placeholder="Search principles" aria-label="Search principles">
+ </div>
+</nav>
+<main class="band">
+ <div class="wrap" id="list"></div>
+</main>
+<footer class="band">
+ <div class="wrap">
+  <h2>My picks</h2>
+  <p class="note" style="margin:0">A summary of what you sorted and noted. Copy it into a note or send it to Claude. Saad's templates and system prompts: <a href="https://peat-bolt-2b9.notion.site/My-2027-Blueprint-To-Build-A-1M-Year-Business-With-Zero-Sales-Calls-438e11be1b3a80bbbd44dfd57318adae">Notion playbook</a>.</p>
+  <div class="picks"><button class="btn main" id="copy" type="button">Copy as Markdown</button><button class="btn" id="reset" type="button">Clear my picks</button><span id="msg" class="note" role="status"></span></div>
+  <pre id="out"></pre>
+ </div>
+</footer>
+<script>
+{
+const V="3RSvpaSglss";
+const P=[
+[
+"bet",
+"Be selective about the next 12 months",
+"AI is commoditising skills fast. A year spent mastering a technical skill can be wiped out by next December.",
+"hyper selective about what you choose to spend the next 12 months of your life getting good at.",
+"00:01:11",
+"Write down the one skill you're spending 2027 on and ask whether a $20 subscription could do it by December."
+],
+[
+"bet",
+"Ask one question: where is the highest return?",
+"Everything in the blueprint is built around one question: where do the next 12 months give the highest return on time and money?",
+"where would I get the highest possible return on my time and also bank account",
+"00:01:38",
+"Rank your current projects by return on time. Drop the bottom one."
+],
+[
+"bet",
+"Don't be the sole bottleneck",
+"Doing every task yourself is miserable at any income. Design from day one so income doesn't depend on your hours.",
+"the sole biological bottleneck doing every single task",
+"00:00:51",
+"List the tasks only you can do. Everything else is a candidate for AI or a hire."
+],
+[
+"bet",
+"Learn where money moves",
+"Skills AI can't commoditise: understanding what people want, where money moves in an industry, and positioning between two parties who need each other.",
+"understanding where money is moving within an industry",
+"00:57:15",
+"For your lane, write who pays whom, how much, and how often."
+],
+[
+"bet",
+"Sell people what they already want",
+"One of the oldest commercial principles. Industries and technology change; human desire doesn't.",
+"sell people what they already want.",
+"00:57:32",
+"Check your offer is something buyers already spend money on."
+],
+[
+"bet",
+"Execute live, don't just consume",
+"He gets customers live on camera. Watching theory leaves you feeling smart without making a dollar.",
+"we're going straight from theory into live execution.",
+"00:13:42",
+"After every video you watch, do one action from it the same day."
+],
+[
+"industries",
+"Pick industries that share the same DNA",
+"All three: buyers want customers worth a lot, already pay heavily to get them, and 2027 trends amplify both.",
+"they all share the same exact DNA.",
+"00:02:54",
+"Score any lane on: customer value, existing acquisition spend, tailwind."
+],
+[
+"industries",
+"Cybersecurity: hand them a $30K check",
+"AI makes phishing, voice cloning and deepfakes cheap, so companies fear being hacked. A pen test or audit is worth $15-50K. Founders are technical and live on referrals.",
+"you are practically handing them a 30 grand check.",
+"00:04:11",
+"Note cybersecurity as a candidate lane and find its public data source."
+],
+[
+"industries",
+"Buyers burned by lead-gen agencies",
+"Many firms paid agencies thousands for low-intent Zoom calls that went nowhere. Six months later they still need customers.",
+"a bunch of low intent, you know, zoom calls that absolutely go nowhere.",
+"00:05:04",
+"Position as access to buyers, never as meetings."
+],
+[
+"industries",
+"Construction equipment: AI can't dig",
+"Excavation companies can't take jobs without machines. Infrastructure and data-centre builds add work. A machine costs $50-250K; a customer is worth $300-500K over time.",
+"you physically cannot take on jobs without having access to the machinery",
+"00:06:26",
+"Look for lanes where the work is physical and growing."
+],
+[
+"industries",
+"Dealers pay interest on idle stock",
+"Dealers hold millions in unsold machines, paying interest monthly. They already pay Machinery Trader, ads, broker commissions and $5-8K expo booths.",
+"literally paying interest every single month",
+"00:08:09",
+"Find what your supply side already pays to get customers. That's your price anchor."
+],
+[
+"industries",
+"AWS and Microsoft partners: not their own money",
+"Projects run $50-250K. Amazon and Microsoft fund their partners' customer acquisition and make them report on it, so the fee isn't really their money.",
+"the money they will pay you isn't even their own",
+"00:12:12",
+"Check whether your supply side gets marketing funds from a vendor."
+],
+[
+"industries",
+"Choose industries that last 5-20 years",
+"None of the three is going anywhere.",
+"none of them are going anywhere.",
+"00:12:27",
+"Ask whether your lane still exists in 10 years."
+],
+[
+"industries",
+"You don't need to know the craft",
+"No office, sales team or technical expertise. Just know who's buying and who's selling.",
+"You just need to know who's looking to buy this",
+"00:13:03",
+"Stop learning the industry's craft. Learn its buyers and sellers."
+],
+[
+"offer",
+"The offer: $6,000 upfront for 3-6 buyers",
+"Equipment dealers pay $6,000 upfront for 3-6 excavation companies buying or leasing in 60-90 days. Any intro that materially deviates from the agreed requirement is replaced free.",
+"We're going to charge the equipment dealers $6,000 upfront",
+"00:14:29",
+"Write your offer with number of buyers, window, price and replacement rule."
+],
+[
+"offer",
+"Both sides could pay; charge one",
+"Both have an economic incentive. He charges only the dealers to keep it simple.",
+"both of them have an economic incentive to pay you.",
+"00:15:17",
+"Decide which side pays first and park the other."
+],
+[
+"offer",
+"Price follows the deal size",
+"Cybersecurity $5-10K upfront, equipment $5-15K upfront, AI partners up to $12-15K a month later. The bigger the client's deal, the higher the fee.",
+"them paying you $5,000 to $10,000 upfront makes complete mathematical sense",
+"00:05:32",
+"Set your price as a small fraction of one closed deal for the client."
+],
+[
+"sourcing",
+"It's already on the internet",
+"Companies, sites, contacts and owners are public. With AI to find them, don't pay someone else for access.",
+"Almost everything you're looking for is already somewhere on the internet",
+"00:17:11",
+"List what you pay for data and check whether it's public."
+],
+[
+"sourcing",
+"Small batches are enough",
+"200-300 companies, not 18,000. You're facilitating a transaction that was going to happen anyway.",
+"facilitating a commercial transaction that was already going to happen anyway.",
+"00:18:35",
+"Launch with 200-300 per side instead of waiting for a huge list."
+],
+[
+"sourcing",
+"A skill is a defined path for AI",
+"Package the pull into a skill so any AI model follows the same steps and never guesses.",
+"think about a skill as a defined path for an AI.",
+"00:20:16",
+"Turn your list-pull steps into a skill file."
+],
+[
+"sourcing",
+"Email Gmail addresses too",
+"Most excavation contacts used Gmail. Most outreach skips them; he says don't.",
+"don't really even reach out to people using Gmail",
+"00:21:34",
+"Keep free-provider emails in your send list."
+],
+[
+"sourcing",
+"Verify: basic hygiene",
+"Public data has old and dead emails. Verify before sending.",
+"think about it like a basic hygiene protocol.",
+"00:17:52",
+"Verify every batch before upload."
+],
+[
+"sourcing",
+"Never blast from your personal inbox",
+"300 emails from a personal Gmail lands in spam. Use dedicated inboxes split Google and Microsoft 50/50.",
+"decide to send 300 messages from your personal Gmail account",
+"00:18:52",
+"Confirm your sending inboxes are separate and mixed by provider."
+],
+[
+"sourcing",
+"Read their website for the money",
+"Dealer sites show $59-69K machines, sales and expo spending. That tells you what one buyer is worth to them.",
+"they're already spending a lot of money",
+"00:22:47",
+"Before pricing, find one real price on a supplier's website."
+],
+[
+"copy",
+"Two lines, no clever wording",
+"He knows what a customer is worth to them, so no pain-point copywriting. Name it plainly.",
+"we don't need to get clever with the wordings.",
+"00:26:25",
+"Cut your opener to two lines."
+],
+[
+"copy",
+"One-line follow-up",
+"\"Are you adding a machine in the next few months, new or used?\"",
+"are you adding a machine in the next few months, new or used?",
+"00:26:43",
+"Write a one-line follow-up that asks about timing."
+],
+[
+"copy",
+"Send Monday to Saturday, 7:00-19:30",
+"Decision makers still check email at 7:30 p.m. on Saturday. 700 a day per campaign.",
+"from Monday to Saturday, 7:00 a.m. to 7:30 p.m.",
+"00:26:58",
+"Test adding Saturday to your sending days."
+],
+[
+"replies",
+"The watermelon rule",
+"When you overthink a reply, replace what you sell with watermelons. What did you offer, what did they say, what would you naturally ask next?",
+"mentally replace whatever it is you are selling with actual watermelons.",
+"00:29:09",
+"Translate each reply into watermelons before answering."
+],
+[
+"replies",
+"Talk like a normal person",
+"People lose the ability to talk normally once it's business. You're two people seeing if a deal makes sense.",
+"you're just two people trying to figure out whether it makes sense to do business together.",
+"00:30:05",
+"Read your reply aloud. If you wouldn't say it to a friend, rewrite it."
+],
+[
+"replies",
+"Check filing records for location",
+"He confirmed the buyer was in Michigan from the filing record, then matched a Michigan dealer.",
+"when I went through the filing records",
+"00:35:12",
+"Match buyers and suppliers by state using the record."
+],
+[
+"replies",
+"Match on the exact item",
+"For the new operator wanting a starter machine, he found a dealer stocking a specific starter model with financing, then asked the buyer to confirm.",
+"this actually falls within starter machines",
+"00:38:11",
+"Check the supplier's stock against the buyer's words before matching."
+],
+[
+"replies",
+"Confirm they'll pay before you match",
+"A dealer who says \"give me a call\" is intent, not a yes to the fee. Ask by email first.",
+"we still don't know whether he is willing to actually pay for our offer",
+"00:39:03",
+"Ask every interested supplier about the fee in your first reply."
+],
+[
+"replies",
+"Micro-campaign for a specific request",
+"Buyer wants a nearby Kubota dealer? Email 10-15 handpicked Kubota dealers near him while the main campaign runs.",
+"spin up a micro little campaign",
+"00:39:49",
+"When a buyer names a brand or spec, run a 10-15 contact micro-campaign."
+],
+[
+"replies",
+"Keep feeding running campaigns",
+"Campaigns keep going after day one. Add contacts as needed.",
+"we can still keep adding more contacts to both.",
+"00:40:03",
+"Add a fresh batch to live campaigns weekly."
+],
+[
+"close",
+"The opportunity brief makes it real",
+"A PDF with the buyer's reply (company blurred), terms, package fee and \"intro one ready today\". Built from a system prompt he shares.",
+"this is what makes the opportunity look real",
+"00:36:46",
+"Build your brief template from his system prompt."
+],
+[
+"close",
+"First match counts as intro one",
+"The buyer you already have is intro one; the rest arrive over the 60-90 days.",
+"He's going to be counted as intro number one",
+"00:36:06",
+"Always have one real buyer in hand before invoicing."
+],
+[
+"close",
+"WhatsApp group plus 5-minute call",
+"Add both sides to a WhatsApp group for visibility without micromanaging. A 5-minute three-way call lets them see you.",
+"you get to like control the room in a weird way.",
+"00:36:39",
+"Create a WhatsApp group name format and a 5-minute call script."
+],
+[
+"close",
+"3-4 invoices from 200-300 emails",
+"Realistic 7-day total: 3-4 invoices, $18-24K, from one batch and no paid databases.",
+"from a single batch of 200 to 300 plain text emails",
+"00:41:23",
+"Set your first target: 3 invoices from one batch."
+],
+[
+"close",
+"The same playbook works across industries",
+"Pull both sides, plain emails, watermelon rule, blurred brief, upfront invoice: identical for cybersecurity and AI partners.",
+"works identically for cybersecurity",
+"00:41:45",
+"Once one lane pays, copy the system into a second lane."
+],
+[
+"retain",
+"Selling access to money never expires",
+"Unless people stop wanting money, they'll need what you sell for as long as their business exists.",
+"they're going to need what you're selling for the entire duration of their existence.",
+"00:42:17",
+"Plan every client relationship as multi-year from day one."
+],
+[
+"retain",
+"Weekly update, including who you rejected",
+"Message once a week: what you did, who you spoke to, who you chose not to introduce and why.",
+"even some of the companies we've deliberately decided not to introduce them to",
+"00:43:03",
+"Send a weekly update with one \"filtered out\" line."
+],
+[
+"retain",
+"Share the misses to earn trust",
+"Like a partner who never admits a mistake, only sharing wins makes people doubt you. Admitting misses makes your wins credible.",
+"the information you communicate that does make you look good becomes significantly more credible.",
+"00:43:47",
+"Include one thing that didn't work in each update."
+],
+[
+"retain",
+"Follow up on every intro",
+"5-7 days after an intro, ask: did they buy, are they the type you want more of, what should I look for next?",
+"I always follow up on the introductions I make.",
+"00:44:11",
+"Diary a 5-7 day check-in for every intro."
+],
+[
+"retain",
+"Find other ways to make them money",
+"Learn that a machine has sat unsold for eight months? Spend two days finding it a buyer.",
+"I try to understand how else I can make this person money",
+"00:45:19",
+"Ask each client: what's costing you money right now?"
+],
+[
+"retain",
+"Extend early",
+"At day 40 of 90 with intros delivered and money made, ask to extend. Don't wait for the end.",
+"I extend the duration of the engagement.",
+"00:45:54",
+"Put an extension ask in your calendar at day 40."
+],
+[
+"retain",
+"20% off to pay longer upfront",
+"$6K every 3 months = $12K for 6. Offer 6 months upfront at 20% off: $9,600 today.",
+"financially incentivise these people to pay me more for longer periods of time upfront.",
+"00:46:22",
+"Add the 6-month upfront option to every extension ask."
+],
+[
+"retain",
+"Sell 12 months with 6 months of data",
+"With six months of data on money made, the 12-month extension is easy.",
+"now I have six months worth of data",
+"00:46:45",
+"Track client revenue from your intros from day one."
+],
+[
+"milestone",
+"Milestone: 4 customers at $6K",
+"Before building the AI and team layer, get 4 customers at $6K each ($24K) and document everything: intros, closes, client revenue, screenshots, videos.",
+"get four customers to pay 6 grand each",
+"00:48:17",
+"Start a proof file today: one row per intro and its outcome."
+],
+[
+"milestone",
+"Content only after 4 customers",
+"Before that you probably don't know what you're talking about. Enough people already read AI-written scripts about businesses they never ran.",
+"you probably still don't know what you're talking about yet.",
+"00:48:53",
+"Write content from your own data, not from videos."
+],
+[
+"milestone",
+"Then $8K a month, 6-month minimum",
+"With evidence from four clients, stop selling short engagements: minimum $8,000 a month for 6 months.",
+"I'd raise my prices to a minimum of $8,000 per month",
+"00:49:19",
+"Write down the date or client count at which your price changes."
+],
+[
+"milestone",
+"Track the business's real numbers",
+"Intro-to-transaction rate, renewal rate, average revenue per client.",
+"What percentage of my intros materialize into actual transactions?",
+"00:49:40",
+"Add these three numbers to your weekly scorecard."
+],
+[
+"milestone",
+"$1M a year = about 8 businesses",
+"4 clients × $8K = $32K/mo; 11 = about $1M/year. Or 4 equipment at $8K + 2 cyber at $12K + 2 AI partners at $15K ≈ $86K/mo. He has 8 clients averaging about $40K.",
+"figuring out how to consistently service eight businesses.",
+"00:50:57",
+"Write your own client-count maths for $20K, $50K and $83K a month."
+],
+[
+"scale",
+"Be realistic about time and cost",
+"Scaling needs AI subscriptions, cron jobs, APIs and autonomous tasks. A reliable version takes time.",
+"You have to be realistic when it comes to the time and also cost.",
+"00:47:28",
+"Budget the tools and weeks before starting the automation layer."
+],
+[
+"scale",
+"Decompose before you automate",
+"You can't automate or delegate what you haven't broken down and understood.",
+"you can't intelligently automate or delegate something you haven't actually decomposed and understood yourself.",
+"00:51:13",
+"Write every step of your loop before automating any of it."
+],
+[
+"scale",
+"The six operations",
+"Find who needs it, find who sells it, talk to both, find matches, collect and introduce, maintain the relationship.",
+"we're finding companies that need something.",
+"00:51:24",
+"Map each of the six to: you, AI, or a hire."
+],
+[
+"scale",
+"The org: founder, two operators, agents",
+"Founder (strategy, capital, growth), commercial operator (clients, negotiation, renewals), technical operator (infra), and an orchestration layer of sourcing, research, matching and communication agents.",
+"You got the founder, you.",
+"00:51:54",
+"Draw your org chart for $80K a month, even if every box is you today."
+],
+[
+"scale",
+"Build the central database first",
+"Every company, need, match, payment, expiry and outcome in one database (Supabase). Otherwise it lives in your head and nobody else can run it.",
+"build a central nervous system for the business.",
+"00:52:41",
+"Move your matches and clients from scattered sheets into one table."
+],
+[
+"scale",
+"Narrow AI workers, not one giant agent",
+"Each agent gets one clearly defined job. Use deterministic code where it works; you don't need the smartest model.",
+"build specialized AI workers.",
+"00:53:24",
+"Pick the one repeat task to automate first and give it one agent."
+],
+[
+"scale",
+"Example pipeline",
+"6 a.m. cron: find new excavation companies, verify, dedupe against the database, queue for outreach. A reply agent extracts needs and proposes matches. A brief agent drafts briefs and follow-ups.",
+"every morning at 6:00 a.m., I could have a scheduled job",
+"00:54:14",
+"Schedule your weekly new-registration pull as a cron job."
+],
+[
+"scale",
+"Verify what agents do",
+"Agents must be competent at one thing, and you must be able to check they did it right.",
+"I need to be able to verify whether they've actually done it correctly.",
+"00:55:00",
+"Add a check step after every automated task."
+],
+[
+"scale",
+"Hire where judgment pays",
+"At $20-40K a month: first a commercial operator (judgment calls, AI-proposed matches, intros, renewals), then a technical operator (keeps infra working).",
+"introduce humans where human judgment is commercially valuable.",
+"00:55:03",
+"Write the job description of your first hire now."
+],
+[
+"scale",
+"Remove yourself from execution",
+"The founder studies the economics: best industries, what's working, where to put capital, price rises, new lanes, content and distribution.",
+"remove yourself from the execution.",
+"00:55:59",
+"Book one weekly hour to review the numbers only."
+]
+];
+
+const T={bet:"The 2027 bet",industries:"Three industries",offer:"The offer",sourcing:"Sourcing and tools",copy:"Copy and sending",replies:"Handling replies",close:"Closing without calls",retain:"Keeping clients",milestone:"Milestones and pricing",scale:"Humans + AI team"};
+const B={adopt:"Adopt",test:"Test",leave:"Leave"};
+const K="saad-pb-1m-2027-v1";
+const items=P.map((p,i)=>({id:"p"+(i+1),theme:p[0],title:p[1],said:p[2],quote:p[3],ts:p[4],act:p[5]}));
+let st={picks:{},notes:{}},theme="all";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const sec=t=>{const[h,m,s]=t.split(":").map(Number);return h*3600+m*60+s};
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+function load(d){if(d&&d.picks){st=d;return}try{const s=JSON.parse(localStorage.getItem(K)||"null");if(s&&s.picks)st=s}catch(e){}}
+function tally(){const n=items.length,c={adopt:0,test:0,leave:0};items.forEach(i=>{const b=st.picks[i.id];if(b)c[b]++});c.none=n-c.adopt-c.test-c.leave;
+$("tally").innerHTML=[["adopt","Adopt"],["test","Test"],["leave","Leave"],["none","Unsorted"]].map(([k,l])=>`<div class="row ${k}"><span>${l}</span><div class="bar"><i style="width:${c[k]/n*100}%"></i></div><b>${c[k]}</b></div>`).join("");}
+function chips(){$("chips").innerHTML=[["all","All"],...Object.entries(T)].map(([k,l])=>`<button type="button" class="chip" data-t="${k}" aria-pressed="${k===theme}">${l}</button>`).join("")}
+function render(){const q=$("q").value.trim().toLowerCase(),bk=$("bucket").value;
+const vis=items.filter(i=>(theme==="all"||i.theme===theme)&&(bk==="all"||(bk==="none"?!st.picks[i.id]:st.picks[i.id]===bk))&&(!q||(i.title+" "+i.said+" "+i.quote+" "+i.act+" "+(st.notes[i.id]||"")).toLowerCase().includes(q)));
+$("list").innerHTML=vis.length?vis.map(i=>{const b=st.picks[i.id]||"";const n=st.notes[i.id]||"";return `<article class="card ${b}" data-id="${i.id}">
+<div class="meta"><span>${T[i.theme]}</span><span>#${i.id.slice(1)}</span>${b?`<span>${B[b]}</span>`:""}</div>
+<h3>${esc(i.title)}</h3><p>${esc(i.said)}</p>
+<blockquote>"${esc(i.quote)}"<a href="https://www.youtube.com/watch?v=${V}&t=${sec(i.ts)}s">${i.ts.slice(3)}</a></blockquote>
+<p class="try">${esc(i.act)}</p>
+<div class="picks">${Object.entries(B).map(([k,l])=>`<button type="button" class="pick ${k}" data-b="${k}" aria-pressed="${b===k}">${l}</button>`).join("")}</div>
+<details${n?" open":""}><summary>My note${n?"":" (empty)"}</summary><textarea id="n-${i.id}" data-n="${i.id}" aria-label="Note on ${esc(i.title)}">${esc(n)}</textarea></details>
+</article>`}).join(""):`<div class="empty">No cards match. Clear the search or pick another filter.</div>`;
+tally();out()}
+function md(){const g=k=>items.filter(i=>st.picks[i.id]===k);let s="# 2027 $1M blueprint playbook: my picks\n";
+for(const k of["adopt","test","leave"]){const L=g(k);s+=`\n## ${B[k]} (${L.length})\n`;s+=L.length?L.map(i=>`- ${i.title}${st.notes[i.id]?` | note: ${st.notes[i.id].replace(/\n+/g," ")}`:""}`).join("\n")+"\n":"- none yet\n"}
+const u=items.filter(i=>!st.picks[i.id]);s+=`\n## Unsorted (${u.length})\n`+u.map(i=>`- ${i.title}`).join("\n")+"\n";return s}
+function out(){$("out").textContent=md()}
+function start(d){load(d);chips();render()}
+$("chips").addEventListener("click",e=>{const c=e.target.closest("[data-t]");if(!c)return;theme=c.dataset.t;chips();render()});
+$("bucket").addEventListener("change",render);
+$("q").addEventListener("input",render);
+$("list").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b)return;const id=b.closest(".card").dataset.id;st.picks[id]=st.picks[id]===b.dataset.b?undefined:b.dataset.b;if(!st.picks[id])delete st.picks[id];save();const y=window.scrollY;render();window.scrollTo(0,y)});
+$("list").addEventListener("input",e=>{const id=e.target.dataset.n;if(!id)return;const v=e.target.value;if(v)st.notes[id]=v;else delete st.notes[id];save();tally();out()});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(md());$("msg").textContent="Copied."}catch(e){$("msg").textContent="Copy was blocked. Select the text below and copy it."}});
+$("reset").addEventListener("click",()=>{if($("reset").dataset.armed){st={picks:{},notes:{}};save();render();$("reset").textContent="Clear my picks";delete $("reset").dataset.armed;$("msg").textContent="Cleared."}else{$("reset").dataset.armed=1;$("reset").textContent="Click again to clear";$("msg").textContent=""}});
+addEventListener("claude:export",e=>e.detail.setRows("#list",items.map(i=>({Theme:T[i.theme],Principle:i.title,"What he said":i.said,Quote:i.quote,Time:i.ts,"Try this":i.act,"My pick":B[st.picks[i.id]]||"Unsorted","My note":st.notes[i.id]||""}))));
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
