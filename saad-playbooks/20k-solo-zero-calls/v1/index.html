@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<!-- Spec: one-page interactive playbook. Header band (title, guest numbers, sort tally bars) -> filter row (theme chips, bucket filter, search) -> card list of every principle from the transcript (theme, title, what he said, verbatim quote with timestamp link, try-this line, Adopt/Test/Leave buttons, private note) -> "My picks" summary with Copy as Markdown. Picks + notes saved in localStorage. Same file serves Claude artifact and GitHub Pages. -->
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$20K solo, zero calls playbook</title>
+<meta name="claude:search" content="An interactive playbook of the principles from a walkthrough of building a $20K a month solo connector business with no sales calls, using public trucking and small-business records to match dumpster companies with welding shops. Each principle card shows what was said, a timestamped quote and a next step, and the reader sorts it into Adopt, Test or Leave with a private note. Steel-grey control-panel look with red accents, filter chips, search and a copyable summary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--ink:light-dark(#0e1012,#eef1f3);--panel:light-dark(#d5dbe0,#22272b);--line:light-dark(#b9c1c8,#363d43);--soft:light-dark(#4a535b,#a9b3bb);--red:#e8251a;--card:light-dark(#ffffff,#1c2023)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(22px,3vw,30px)}
+h3{font-size:19px;line-height:1.2}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--panel)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end}
+.lede{max-width:62ch;color:var(--soft);margin:14px 0 0}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);margin-top:22px;border:1px solid var(--line)}
+.nums div{background:var(--panel);padding:10px 12px}
+.nums b{display:block;font:700 26px/1.1 "Inter Tight",sans-serif}
+.nums span{font-size:13px;color:var(--soft)}
+.note{font-size:13px;color:var(--soft);margin-top:8px}
+.tally{background:var(--ink);color:var(--bg);padding:20px;display:grid;gap:12px}
+.tally h2{font-size:22px}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.5em;align-items:center;gap:10px;font-size:14px}
+.bar{height:14px;background:color-mix(in srgb,var(--bg) 18%,transparent)}
+.bar i{display:block;height:100%;background:var(--bg);transition:width .3s}
+.row.adopt .bar i{background:var(--red)}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.ctl{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.ctl .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;gap:6px;overflow-x:auto;flex:1 1 420px;padding-bottom:2px}
+button,select,input,textarea{font:inherit;color:inherit}
+.chip,.pick,.btn{min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--card);cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select,input[type=search]{min-height:44px;font-size:16px;padding:0 10px;border:1px solid var(--line);background:var(--card)}
+input[type=search]{flex:1 1 180px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+main .wrap{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);padding:18px;display:grid;gap:10px}
+.card.adopt{border-left:6px solid var(--red)}
+.card.test{border-left:6px solid var(--ink)}
+.card.leave{opacity:.62}
+.meta{font-size:13px;color:var(--soft);display:flex;gap:10px;flex-wrap:wrap}
+.card p{margin:0;max-width:70ch}
+blockquote{margin:0;padding:8px 12px;background:var(--panel);font-size:15px}
+blockquote a{font-size:13px;color:var(--soft);margin-left:6px;white-space:nowrap}
+.try{font-weight:500}
+.try::before{content:"Try this: ";color:var(--red);font-weight:600}
+.picks{display:flex;gap:6px;flex-wrap:wrap}
+.pick[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pick.adopt[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+details summary{cursor:pointer;font-size:14px;color:var(--soft);min-height:32px}
+textarea{width:100%;min-height:80px;font-size:16px;padding:8px;border:1px solid var(--line);background:var(--bg)}
+.empty{padding:30px;text-align:center;color:var(--soft)}
+footer{background:var(--panel)}
+footer .wrap{display:grid;gap:14px}
+pre{background:var(--card);border:1px solid var(--line);padding:12px;white-space:pre-wrap;max-height:340px;overflow:auto;font-size:14px;margin:0}
+.btn.main{background:var(--red);color:#fff;border-color:var(--red);font-weight:600}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.nums b{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap top">
+  <div>
+   <h1>$20K a month solo, zero sales calls</h1>
+   <p class="lede">Every principle from Saad's two-day walkthrough (dumpster companies and welding shops, sourced from FMCSA and SBA records), one card each. Sort them into Adopt, Test or Leave and keep a note on each. Your picks stay in this browser.</p>
+   <div class="nums">
+    <div><b>4 × $5K</b><span>customers for $20K a month</span></div>
+    <div><b>~$200</b><span>monthly tool stack</span></div>
+    <div><b>2.5 h</b><span>high-leverage work a day</span></div>
+   </div>
+   <p class="note">Figures as stated in the video. Day 1 result: $9-10K in invoices ready from two matches in 24 hours (not yet collected on camera). Sources: <a href="https://www.youtube.com/watch?v=MOsXNurajgE">YouTube video</a> · <a href="https://peat-bolt-2b9.notion.site/How-I-d-Build-A-20K-Month-Business-Solo-With-Zero-Sales-Calls-432e11be1b3a804bb95ee3226d566f0b">Saad's Notion playbook</a>.</p>
+  </div>
+  <div class="tally" aria-live="polite">
+   <h2>Your sort</h2>
+   <div id="tally"></div>
+  </div>
+ </div>
+</header>
+<nav class="ctl band" style="padding-block:10px">
+ <div class="wrap">
+  <div class="chips" id="chips" role="group" aria-label="Theme"></div>
+  <select id="bucket" aria-label="Show">
+   <option value="all">All cards</option>
+   <option value="none">Unsorted</option>
+   <option value="adopt">Adopt</option>
+   <option value="test">Test</option>
+   <option value="leave">Leave</option>
+  </select>
+  <input type="search" id="q" placeholder="Search principles" aria-label="Search principles">
+ </div>
+</nav>
+<main class="band">
+ <div class="wrap" id="list"></div>
+</main>
+<footer class="band">
+ <div class="wrap">
+  <h2>My picks</h2>
+  <p class="note" style="margin:0">A summary of what you sorted and noted. Copy it into a note or send it to Claude. Saad's own templates and system prompts: <a href="https://peat-bolt-2b9.notion.site/How-I-d-Build-A-20K-Month-Business-Solo-With-Zero-Sales-Calls-432e11be1b3a804bb95ee3226d566f0b">Notion playbook</a>.</p>
+  <div class="picks"><button class="btn main" id="copy" type="button">Copy as Markdown</button><button class="btn" id="reset" type="button">Clear my picks</button><span id="msg" class="note" role="status"></span></div>
+  <pre id="out"></pre>
+ </div>
+</footer>
+<script>
+{
+const V="MOsXNurajgE";
+const P=[
+[
+"model",
+"Work backwards from the number",
+"$20K a month = 4 customers paying about $5,000 upfront, about one a week. Start from the target and do the maths.",
+"work backwards from that number.",
+"00:02:15",
+"Write your target, your price, and the number of customers that gives you."
+],
+[
+"model",
+"Do the opposite of what made it slow",
+"His road to $20K felt like Everest: 20 customers at $1,000 a month, a SaaS on the side, 40 Zoom calls a week, complex AI systems, 500 agencies selling the same thing.",
+"I was on 40 goddamn Zoom calls a week",
+"00:01:13",
+"List which of those five traps you're in right now and drop one this week."
+],
+[
+"model",
+"Keep at least 80% of what you make",
+"The point of making money is keeping it. A lean model with no team and no fulfilment bloat keeps margins high.",
+"the entire premise of making money is to keep it.",
+"00:02:05",
+"Add up your monthly costs as a % of revenue and keep it under 20%."
+],
+[
+"model",
+"Talk to people with more money",
+"Instead of building complicated systems, talk to people who can pay more.",
+"complicated AI systems instead of just talking to people with more money.",
+"00:01:18",
+"Raise the minimum deal size of who you contact."
+],
+[
+"filters",
+"Filter 1: the math has to be obvious",
+"What you sell must be worth far more than the price. When the value is undeniable, the product sells itself.",
+"the math has to be obvious",
+"00:02:54",
+"Write the buyer's value of one win next to your price. Aim for 5x or more."
+],
+[
+"filters",
+"Don't sell yourself, don't beg",
+"Most agencies and creators try to be the great salesman and convince strangers. It hurts psychologically and betrays your values.",
+"You don't want to feel like you're begging someone to buy from you.",
+"00:03:34",
+"Cut any line in your copy that asks them to take a chance on you."
+],
+[
+"filters",
+"Filter 2: buyers already pay upfront",
+"Pick buyers used to spending money to make money. They think in ROI: put X in, expect Y back.",
+"they already have to be used to paying upfront.",
+"00:04:14",
+"Check that your buyers already pay upfront for something similar."
+],
+[
+"filters",
+"Filter 3: be hard to label",
+"Once they label you (cold email guy, AI agency guy, lead gen guy), you lose leverage: they ignore you, negotiate you down or ask for a free trial.",
+"You never want to fall into, you know, a bucket or a label",
+"00:04:36",
+"Read your first line and remove anything that sounds like an agency pitch."
+],
+[
+"filters",
+"Stop pitching services. Sell access.",
+"Access to revenue, to a ready-to-buy customer, is something nobody says no to.",
+"literally stop pitching services completely.",
+"00:05:19",
+"Rewrite your offer as access to a buyer, not as a service."
+],
+[
+"market",
+"Go boring, offline, unglamorous",
+"The three filters eliminate most online niches (too small, too broke, too crowded) and point to boring offline industries with little competition.",
+"boring, offline, unglamorous industries",
+"00:06:10",
+"List five unglamorous industries where money changes hands upfront."
+],
+[
+"market",
+"Find gold in dirt",
+"Society wires us to look for money in glamorous things. Dumpsters are a blind spot that quietly prints money.",
+"the ability to find gold in dirt.",
+"00:07:53",
+"Look for an industry that made you think \"whoa, really?\""
+],
+[
+"market",
+"Find two sides that can't operate without each other",
+"Dumpster companies can't operate without welding shops, and welding shops always want dumpster companies. That interdependence is the lane.",
+"Dumpster companies can't physically operate without welding shops",
+"00:08:36",
+"Name the supplier your buyer cannot operate without."
+],
+[
+"market",
+"Look for big first orders and lifetime value",
+"A new dumpster company needs 4-8 dumpsters at $4,500-8,000 each: about $36K on the first order. One customer bought 300 from the same shop over 25+ years.",
+"one average customer for them is around 36 grand on the first order alone.",
+"00:08:52",
+"Find the first-order value and the repeat pattern before picking a lane."
+],
+[
+"offer",
+"The offer: 3-6 buyers in 60-90 days, upfront",
+"Welding shop side: access to 3-6 dumpster companies actively buying in the next 60-90 days for $4,500-5,000 upfront.",
+"you'll get access to three to six dumpster companies that are actively looking to buy dumpsters over the next 60 to 90 days",
+"00:10:49",
+"Write your offer in one line: number of buyers, window, price."
+],
+[
+"offer",
+"Guarantee: sell umbrellas, not the weather",
+"If a match doesn't fit the criteria or isn't really buying, replace it at no cost. Don't promise outcomes.",
+"You don't promise them the weather, you simply are selling umbrellas.",
+"00:11:12",
+"Add a replacement guarantee and remove any outcome promise."
+],
+[
+"offer",
+"You can charge both sides",
+"They need each other, so both can pay. The demand side: a better welding shop for $2,300-2,800 flat, same guarantee.",
+"we can even charge both sides at the same time.",
+"00:10:36",
+"Price the demand-side offer even if you don't run it yet."
+],
+[
+"offer",
+"Start with one side to cut friction",
+"Charging the second side needs a different setup and more time. He runs one side first.",
+"I'm intentionally eliminating any unnecessary like friction",
+"00:17:01",
+"Pick the side that pays most and launch that first."
+],
+[
+"sourcing",
+"Free public data: FMCSA and SBA",
+"Dumpster companies and many welding shops are in the FMCSA trucking register; welding shops are in the SBA database, with emails.",
+"we can find them through public data",
+"00:11:55",
+"Name the public register where both your sides live."
+],
+[
+"sourcing",
+"New registrations every week",
+"These free databases add new companies every week, so you never run out.",
+"we never run out of people",
+"00:12:52",
+"Set a weekly pull of new registrations."
+],
+[
+"sourcing",
+"No pay-to-play lead platforms",
+"No Sales Nav or Apollo. Pull verified data straight from the federal source.",
+"We don't have to like rely on pay-to-play platforms",
+"00:13:01",
+"Drop any paid lead database you don't need."
+],
+[
+"sourcing",
+"Use an AI skill to pull the lists",
+"No copy-pasting by hand. A Claude skill pulls the companies; you ask for as many as you want.",
+"built an AI skill that does it for you.",
+"00:13:33",
+"Build or use a skill that pulls your lane's records on request."
+],
+[
+"sourcing",
+"Newest first",
+"He pulls the most recent registrations because fresh companies generate more opportunities and have working inboxes.",
+"I'm just trying to get the newest",
+"00:19:15",
+"Sort every pull by registration date, newest first."
+],
+[
+"sourcing",
+"Don't fear Gmail addresses",
+"Many small operators use Gmail. They reply more because they rarely get pitched.",
+"don't be afraid to reach out to people who have Gmail account.",
+"00:19:35",
+"Keep free-provider addresses in your list."
+],
+[
+"sourcing",
+"Keep expanding your universe",
+"Don't rely on two sources forever. Add directories, state registries and trade associations.",
+"the people who win long term are the ones who keep finding fresh pockets.",
+"00:51:44",
+"Add one new source to your lane each month."
+],
+[
+"stack",
+"Verify every email",
+"Public records include dead emails. Bounces push you into spam with Gmail and Outlook.",
+"You also need an email verifier.",
+"00:14:23",
+"Verify every list before it goes into the sender."
+],
+[
+"stack",
+"Never send from your main domain",
+"Use separate inboxes (Google and Microsoft, 50/50). If one gets flagged, your main domain is safe.",
+"you never want to send messages from your main email address",
+"00:15:55",
+"Confirm none of your campaigns use your main domain."
+],
+[
+"stack",
+"Stack of about $200 a month",
+"Skill, verifier, Instantly, inboxes. One $5,000 customer pays for 24 months of tools.",
+"All of this will run you roughly at around 200 bucks a month.",
+"00:16:09",
+"Total your stack. Check one customer covers it many times."
+],
+[
+"stack",
+"Cut tool costs where you can",
+"He built his own enrichment tool to lower costs for himself and his circle. Less spent on tools means focus on making money.",
+"just to lower the costs for enrichment tools.",
+"00:21:35",
+"Find the most expensive tool in your stack and look for a cheaper path."
+],
+[
+"copy",
+"Name it plainly",
+"Three lines. No case studies, no social proof. Sell people exactly what they already want.",
+"he who has the thing names it plainly and the market pays him for it.",
+"00:24:41",
+"Rewrite your first email as: I have X that Y need. Want one?"
+],
+[
+"copy",
+"Short signals high status",
+"Short, direct messages signal you're busy and high status. Lowercase subject line.",
+"it signals that you are high status.",
+"00:25:05",
+"Cut your first email to three lines and lowercase the subject."
+],
+[
+"copy",
+"Follow-up: one line, a few hours later",
+"\"Do you need any dumpsters built or fixed right now?\" Sent hours after the first, not days. People don't get annoyed; it shows persistence.",
+"I literally just space them out in like a few hours.",
+"00:32:50",
+"Test a same-day follow-up a few hours after the first email."
+],
+[
+"copy",
+"Send from 7:00 a.m. to 7:30 p.m.",
+"Be on top of their inbox at 7 a.m.; decision makers still check email at 7:30 p.m.",
+"from 7:00 a.m. to 7:30 p.m.",
+"00:25:48",
+"Set your sending window to 7:00-19:30 in the buyer's time zone."
+],
+[
+"replies",
+"The watermelon rule",
+"Strip away the B2B jargon and replace the deal with watermelons. Ask: what did I offer, and what did they say back? No script needed.",
+"replace the entire business transaction with watermelons.",
+"00:28:45",
+"Before each reply, write the exchange in watermelon language in one line."
+],
+[
+"replies",
+"Pick email over calls",
+"When they offer a call or email, choose email.",
+"I always pick email, by the way",
+"00:32:25",
+"Reply by email even when they give you a number."
+],
+[
+"replies",
+"One email, no back-and-forth",
+"Ask everything you need (new or repair, sizes, open to the fee) in one email. Back-and-forth loses opportunities.",
+"Don't fall back into like the back and forth",
+"00:41:52",
+"Put every question in one reply."
+],
+[
+"replies",
+"Say you sit between both sides",
+"When a buyer asks your price, tell them you're not the supplier. You make the introductions.",
+"You simply sit between both sides",
+"00:34:56",
+"Add one line to your reply template: I'm not the shop, I connect you."
+],
+[
+"replies",
+"Check their website instead of asking",
+"Don't ask what a shop builds if their website already shows it.",
+"We don't need to ask him what he builds. We can simply just check their website.",
+"00:40:50",
+"Open the website before replying to any supplier."
+],
+[
+"replies",
+"Abundance gives you leverage",
+"With many replies, a no doesn't matter. You get to be picky.",
+"even if someone says no, who cares? Next welding shop.",
+"00:43:15",
+"Keep enough volume that no single reply feels important."
+],
+[
+"close",
+"The opportunity brief is your product",
+"A one-pager with the buyer's real reply (identity blurred), the offer and the guarantee. It makes what you have real and lifts conversion.",
+"It basically acts as you guys's product.",
+"00:37:53",
+"Make a brief template: buyer need, their words, offer, guarantee, price."
+],
+[
+"close",
+"Blur the identity, invoice, then intro",
+"Send the brief with the buyer's details blurred plus the invoice. Once paid, introduce them. Never reveal the company before payment.",
+"Once he pays, I'll introduce them via email.",
+"00:37:24",
+"Never name the other side until the invoice is paid."
+],
+[
+"close",
+"Get paid with no sales call",
+"Two matches = $9-10K on the table in 24 hours with no calls, no product and no ads.",
+"we didn't hop on a single sales call.",
+"00:43:57",
+"Try closing your next match by email only."
+],
+[
+"close",
+"Non-exclusivity multiplier",
+"Never promise exclusivity. One buyer can be intro one for two shops; buyers want to compare quotes anyway.",
+"never giving away exclusivity.",
+"00:45:00",
+"Remove any exclusivity promise from your offer."
+],
+[
+"close",
+"Price at the top of your range",
+"With plenty of supply, pick the top number: an extra $500 per shop for zero extra work.",
+"just picking the top number gives us an extra $500 per shop for zero extra work.",
+"00:46:47",
+"Quote the top of your range by default."
+],
+[
+"retain",
+"Deliver: email, WhatsApp group, get out",
+"A clean intro email, a quick WhatsApp group (they're on shop floors and in trucks), an optional 5-minute three-way video call. You're already paid, so nobody pitches.",
+"you're literally just opening the door",
+"00:48:00",
+"Write a two-sentence intro template and a WhatsApp group name format."
+],
+[
+"retain",
+"Collect 30-second phone videos",
+"Ask every customer for a casual 30-second video. Put them on your website. Closing gets twice as fast.",
+"ask every customer for a quick casual video on their phone.",
+"00:48:23",
+"Ask for the video in the same message that confirms the intro."
+],
+[
+"retain",
+"No monthly retainers",
+"Monthly invoices get questioned every 30 days. Don't jump straight to 12 months either.",
+"you don't want to put these guys on a monthly retainer",
+"00:48:53",
+"Sell engagements with an end date, paid upfront."
+],
+[
+"retain",
+"Walk them up the ladder",
+"60-90 days → 3 months → 6 months → 12 months. All his clients are on 12-month agreements.",
+"you walk them up a natural ladder.",
+"00:49:10",
+"Write the next step for each client before their current one ends."
+],
+[
+"retain",
+"20% off to lock in 6 months",
+"Two 3-month rounds would be $10,000. Offer 6 months upfront for $8,000. They save $2,000; you skip renewal talks and churn.",
+"offer a 20% discount to make the upgrade an obvious one.",
+"00:49:30",
+"Add a 6-month upfront option at 20% off to every renewal."
+],
+[
+"retain",
+"Pick sticky industries",
+"Trust-based industries (25-year supplier relationships) keep churn near zero.",
+"there's trust in this industry. They're sticky.",
+"00:50:42",
+"Look for long supplier relationships when you choose a lane."
+],
+[
+"rhythm",
+"The weekly loop",
+"Pull fresh data → verify and launch → reply and match → collect and deliver. No new strategy or team needed.",
+"You just rerun the exact same loop every single week.",
+"00:51:02",
+"Put the four steps on your weekly calendar."
+],
+[
+"rhythm",
+"You are the bottleneck: track your time",
+"Solo, the only bottleneck is you. He tracks his time with an app called Rise.",
+"the only bottleneck in the entire business is going to be yourself.",
+"00:52:38",
+"Track your time for one week and see where it goes."
+],
+[
+"rhythm",
+"Block 1 (morning, 60 min): inbox and money",
+"First thing: overnight replies, watermelon rule, matches, briefs, invoices. No scraping, no domains, no social media, no AI news.",
+"Always, always execute revenue generating activities while your brain is fresh.",
+"00:53:56",
+"Make the inbox the first thing you open each morning, before social."
+],
+[
+"rhythm",
+"Block 2 (midday, 30 min): fulfilment",
+"Two-sentence intro emails, log each match in a simple Google Sheet, get out of the way.",
+"Log the match in like a dead simple Google sheets.",
+"00:54:15",
+"Set up a one-tab sheet for matches: date, buyer, supplier, paid, intro sent."
+],
+[
+"rhythm",
+"Block 3 (afternoon, 60 min): sourcing",
+"Low-cognitive window: pull fresh records, clean CSVs, load the sender so tomorrow's inbox fills again.",
+"So this is like a low cognitive window.",
+"00:54:30",
+"Move list pulling and cleaning to the afternoon."
+],
+[
+"rhythm",
+"2.5 hours of high-leverage work a day",
+"He works about 4 hours a day at $222K a month. Do only the high-leverage tasks.",
+"Everything else is just procrastination.",
+"00:55:25",
+"Write your 3 high-leverage tasks and cut one low-leverage task today."
+]
+];
+
+const T={model:"The model",filters:"Buyer filters",market:"Picking the market",offer:"The offer",sourcing:"Sourcing",stack:"Tool stack",copy:"Copy and sending",replies:"Handling replies",close:"Closing without calls",retain:"Delivery and retention",rhythm:"Daily rhythm"};
+const B={adopt:"Adopt",test:"Test",leave:"Leave"};
+const K="saad-pb-20k-solo-v1";
+const items=P.map((p,i)=>({id:"p"+(i+1),theme:p[0],title:p[1],said:p[2],quote:p[3],ts:p[4],act:p[5]}));
+let st={picks:{},notes:{}},theme="all";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const sec=t=>{const[h,m,s]=t.split(":").map(Number);return h*3600+m*60+s};
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+function load(d){if(d&&d.picks){st=d;return}try{const s=JSON.parse(localStorage.getItem(K)||"null");if(s&&s.picks)st=s}catch(e){}}
+function tally(){const n=items.length,c={adopt:0,test:0,leave:0};items.forEach(i=>{const b=st.picks[i.id];if(b)c[b]++});c.none=n-c.adopt-c.test-c.leave;
+$("tally").innerHTML=[["adopt","Adopt"],["test","Test"],["leave","Leave"],["none","Unsorted"]].map(([k,l])=>`<div class="row ${k}"><span>${l}</span><div class="bar"><i style="width:${c[k]/n*100}%"></i></div><b>${c[k]}</b></div>`).join("");}
+function chips(){$("chips").innerHTML=[["all","All"],...Object.entries(T)].map(([k,l])=>`<button type="button" class="chip" data-t="${k}" aria-pressed="${k===theme}">${l}</button>`).join("")}
+function render(){const q=$("q").value.trim().toLowerCase(),bk=$("bucket").value;
+const vis=items.filter(i=>(theme==="all"||i.theme===theme)&&(bk==="all"||(bk==="none"?!st.picks[i.id]:st.picks[i.id]===bk))&&(!q||(i.title+" "+i.said+" "+i.quote+" "+i.act+" "+(st.notes[i.id]||"")).toLowerCase().includes(q)));
+$("list").innerHTML=vis.length?vis.map(i=>{const b=st.picks[i.id]||"";const n=st.notes[i.id]||"";return `<article class="card ${b}" data-id="${i.id}">
+<div class="meta"><span>${T[i.theme]}</span><span>#${i.id.slice(1)}</span>${b?`<span>${B[b]}</span>`:""}</div>
+<h3>${esc(i.title)}</h3><p>${esc(i.said)}</p>
+<blockquote>"${esc(i.quote)}"<a href="https://www.youtube.com/watch?v=${V}&t=${sec(i.ts)}s">${i.ts.slice(3)}</a></blockquote>
+<p class="try">${esc(i.act)}</p>
+<div class="picks">${Object.entries(B).map(([k,l])=>`<button type="button" class="pick ${k}" data-b="${k}" aria-pressed="${b===k}">${l}</button>`).join("")}</div>
+<details${n?" open":""}><summary>My note${n?"":" (empty)"}</summary><textarea id="n-${i.id}" data-n="${i.id}" aria-label="Note on ${esc(i.title)}">${esc(n)}</textarea></details>
+</article>`}).join(""):`<div class="empty">No cards match. Clear the search or pick another filter.</div>`;
+tally();out()}
+function md(){const g=k=>items.filter(i=>st.picks[i.id]===k);let s="# $20K solo, zero calls playbook: my picks\n";
+for(const k of["adopt","test","leave"]){const L=g(k);s+=`\n## ${B[k]} (${L.length})\n`;s+=L.length?L.map(i=>`- ${i.title}${st.notes[i.id]?` | note: ${st.notes[i.id].replace(/\n+/g," ")}`:""}`).join("\n")+"\n":"- none yet\n"}
+const u=items.filter(i=>!st.picks[i.id]);s+=`\n## Unsorted (${u.length})\n`+u.map(i=>`- ${i.title}`).join("\n")+"\n";return s}
+function out(){$("out").textContent=md()}
+function start(d){load(d);chips();render()}
+$("chips").addEventListener("click",e=>{const c=e.target.closest("[data-t]");if(!c)return;theme=c.dataset.t;chips();render()});
+$("bucket").addEventListener("change",render);
+$("q").addEventListener("input",render);
+$("list").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b)return;const id=b.closest(".card").dataset.id;st.picks[id]=st.picks[id]===b.dataset.b?undefined:b.dataset.b;if(!st.picks[id])delete st.picks[id];save();const y=window.scrollY;render();window.scrollTo(0,y)});
+$("list").addEventListener("input",e=>{const id=e.target.dataset.n;if(!id)return;const v=e.target.value;if(v)st.notes[id]=v;else delete st.notes[id];save();tally();out()});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(md());$("msg").textContent="Copied."}catch(e){$("msg").textContent="Copy was blocked. Select the text below and copy it."}});
+$("reset").addEventListener("click",()=>{if($("reset").dataset.armed){st={picks:{},notes:{}};save();render();$("reset").textContent="Clear my picks";delete $("reset").dataset.armed;$("msg").textContent="Cleared."}else{$("reset").dataset.armed=1;$("reset").textContent="Click again to clear";$("msg").textContent=""}});
+addEventListener("claude:export",e=>e.detail.setRows("#list",items.map(i=>({Theme:T[i.theme],Principle:i.title,"What he said":i.said,Quote:i.quote,Time:i.ts,"Try this":i.act,"My pick":B[st.picks[i.id]]||"Unsorted","My note":st.notes[i.id]||""}))));
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
