@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<!-- Spec: one-page interactive playbook. Header band (title, guest numbers, sort tally bars) -> filter row (theme chips, bucket filter, search) -> card list of every principle from the transcript (theme, title, what he said, verbatim quote with timestamp link, try-this line, Adopt/Test/Leave buttons, private note) -> "My picks" summary with Copy as Markdown. Picks + notes saved in localStorage. Same file serves Claude artifact and GitHub Pages. -->
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From $400 to $27K playbook</title>
+<meta name="claude:search" content="An interactive playbook of the principles from an interview about growing a solo outbound business from a $400 first client to $27K a month. Each principle card shows what was said, a timestamped quote and a next step, and the reader sorts it into Adopt, Test or Leave with a private note. Steel-grey control-panel look with red accents, filter chips, search and a copyable summary of picks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--ink:light-dark(#0e1012,#eef1f3);--panel:light-dark(#d5dbe0,#22272b);--line:light-dark(#b9c1c8,#363d43);--soft:light-dark(#4a535b,#a9b3bb);--red:#e8251a;--card:light-dark(#ffffff,#1c2023)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(22px,3vw,30px)}
+h3{font-size:19px;line-height:1.2}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--panel)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end}
+.lede{max-width:62ch;color:var(--soft);margin:14px 0 0}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);margin-top:22px;border:1px solid var(--line)}
+.nums div{background:var(--panel);padding:10px 12px}
+.nums b{display:block;font:700 26px/1.1 "Inter Tight",sans-serif}
+.nums span{font-size:13px;color:var(--soft)}
+.note{font-size:13px;color:var(--soft);margin-top:8px}
+.tally{background:var(--ink);color:var(--bg);padding:20px;display:grid;gap:12px}
+.tally h2{font-size:22px}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.5em;align-items:center;gap:10px;font-size:14px}
+.bar{height:14px;background:color-mix(in srgb,var(--bg) 18%,transparent)}
+.bar i{display:block;height:100%;background:var(--bg);transition:width .3s}
+.row.adopt .bar i{background:var(--red)}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.ctl{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.ctl .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;gap:6px;overflow-x:auto;flex:1 1 420px;padding-bottom:2px}
+button,select,input,textarea{font:inherit;color:inherit}
+.chip,.pick,.btn{min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--card);cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select,input[type=search]{min-height:44px;font-size:16px;padding:0 10px;border:1px solid var(--line);background:var(--card)}
+input[type=search]{flex:1 1 180px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+main .wrap{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);padding:18px;display:grid;gap:10px}
+.card.adopt{border-left:6px solid var(--red)}
+.card.test{border-left:6px solid var(--ink)}
+.card.leave{opacity:.62}
+.meta{font-size:13px;color:var(--soft);display:flex;gap:10px;flex-wrap:wrap}
+.card p{margin:0;max-width:70ch}
+blockquote{margin:0;padding:8px 12px;background:var(--panel);font-size:15px}
+blockquote a{font-size:13px;color:var(--soft);margin-left:6px;white-space:nowrap}
+.try{font-weight:500}
+.try::before{content:"Try this: ";color:var(--red);font-weight:600}
+.picks{display:flex;gap:6px;flex-wrap:wrap}
+.pick[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pick.adopt[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+details summary{cursor:pointer;font-size:14px;color:var(--soft);min-height:32px}
+textarea{width:100%;min-height:80px;font-size:16px;padding:8px;border:1px solid var(--line);background:var(--bg)}
+.empty{padding:30px;text-align:center;color:var(--soft)}
+footer{background:var(--panel)}
+footer .wrap{display:grid;gap:14px}
+pre{background:var(--card);border:1px solid var(--line);padding:12px;white-space:pre-wrap;max-height:340px;overflow:auto;font-size:14px;margin:0}
+.btn.main{background:var(--red);color:#fff;border-color:var(--red);font-weight:600}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.nums b{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap top">
+  <div>
+   <h1>From $400 to $27K a month</h1>
+   <p class="lede">Every principle from Saad's interview with a solo outbound operator, one card each. Sort them into Adopt, Test or Leave and keep a note on each. Your picks stay in this browser.</p>
+   <div class="nums">
+    <div><b>$400</b><span>first client, August</span></div>
+    <div><b>$27K</b><span>cash collected last month</span></div>
+    <div><b>$8.6K</b><span>highest monthly retainer</span></div>
+   </div>
+   <p class="note">Figures are self-reported in the interview. Contracts signed were $40-50K. Source: <a href="https://www.youtube.com/watch?v=CU5IFIWGqYI">YouTube video</a>.</p>
+  </div>
+  <div class="tally" aria-live="polite">
+   <h2>Your sort</h2>
+   <div id="tally"></div>
+  </div>
+ </div>
+</header>
+<nav class="ctl band" style="padding-block:10px">
+ <div class="wrap">
+  <div class="chips" id="chips" role="group" aria-label="Theme"></div>
+  <select id="bucket" aria-label="Show">
+   <option value="all">All cards</option>
+   <option value="none">Unsorted</option>
+   <option value="adopt">Adopt</option>
+   <option value="test">Test</option>
+   <option value="leave">Leave</option>
+  </select>
+  <input type="search" id="q" placeholder="Search principles" aria-label="Search principles">
+ </div>
+</nav>
+<main class="band">
+ <div class="wrap" id="list"></div>
+</main>
+<footer class="band">
+ <div class="wrap">
+  <h2>My picks</h2>
+  <p class="note" style="margin:0">A summary of what you sorted and noted. Copy it into a note or send it to Claude.</p>
+  <div class="picks"><button class="btn main" id="copy" type="button">Copy as Markdown</button><button class="btn" id="reset" type="button">Clear my picks</button><span id="msg" class="note" role="status"></span></div>
+  <pre id="out"></pre>
+ </div>
+</footer>
+<script>
+{
+const V="CU5IFIWGqYI";
+const P=[
+["mindset","Don't need the money","He prices without flinching because the deal closing or not doesn't change his life. Detachment is the pricing secret.","I don't need the money.","00:03:41","Name the income source that covers your bills, so no single deal feels like survival."],
+["mindset","Give yourself 6 months of runway","Get a job or savings so the business isn't paying your rent. Six months of runway lets you play a different game.","if you just give yourself 6 months, it's all I'm asking.","00:04:49","Write down your runway in months and the date it runs out."],
+["mindset","A 30-day plan hurts the 6-month plan","Strategies to get cash in 30 days are different from 6-month strategies, and they damage the long play.","the strategies you put in place for 6 months is completely different to the strategies you put in yourself for 30 days","00:05:05","Judge each week's work by the 6-month target, not by this month's cash."],
+["mindset","People like a winner. Keep losses private.","Not being desperate is a big signal. Share losses with friends, never on social.","People like a winner.","00:05:59","Post wins and lessons in public; keep the bad weeks in your journal."],
+["mindset","Don't romanticise failure","Saad: winners treat a miss as \"this didn't work, next\", without the sentiment.","they don't romanticize the failures.","00:06:22","When something fails, write one line on why, then move to the next test the same day."],
+["mindset","It's simpler than it looks: pick and fulfil","Making money got easy once he stopped asking beginner questions. Pick a niche and start fulfilling.","just pick one and start fulfilling","00:07:17","Stop re-choosing the niche. Commit to the current one for 6 months."],
+["mindset","Invest, don't cheap out","He spent $20-30K in a year on software, courses and community. If the target is $40-50K a month, a few thousand in tools isn't the risk.","I do not cheap out","00:13:40","List the one tool or course that removes your biggest blocker and buy it."],
+["mindset","Stay specific, don't branch out","He values a community that only talks about one sales system, in the trenches, not every AI trend.","You don't you don't get distracted.","00:09:44","Unfollow or mute one source that pulls you off your one system."],
+["mindset","Identity over money: be the guy","He wants to be the person clients call first about any problem, even unrelated ones. Solving big problems builds character.","I'm the guy.","00:26:04","On every call, help with one thing that has nothing to do with your offer."],
+["mindset","$30-40K a month is not the ceiling","Nothing about his life changed at $30-40K. He knows owners making $5M a month. Think bigger.","what are you going to do with 30 40k a month?","00:26:53","Set the next milestone before you hit the current one."],
+["offer","Nail down the product before scaling","Conviction comes from a product that works, which takes trial, tribulation and reps.","you got to have your product kneel down.","00:05:38","Define \"product works\" in one sentence, then measure against it."],
+["offer","Launch cheap to learn fulfilment","First clients paid $400 plus performance. He didn't care about the money, he wanted reps fulfilling.","I just wanted them to pay me some kind of money.","00:02:35","Offer the first pilot at a price that gets a yes, with a performance kicker."],
+["offer","Meetings aren't closes: fix the system","Early clients got meetings but couldn't close. Deliverability was broken and he was still learning the product.","We were having a lot of deliverability issues.","00:02:50","Check deliverability first whenever results drop."],
+["offer","Treat churned clients well and win them back","Churned $400 clients left on good terms. Later he sent them free appointments as an apology, and several came back.","I have to send you like your eight nine appointments you know sorry","00:14:46","Make a list of anyone who left unhappy and send each one something useful."],
+["offer","Don't overpromise: fewer, better intros","Saad: 3-4 high-quality intros a month, tire-kickers filtered out before they reach the client.","three four intros per month. That's all I get. But it's super high quality","00:20:09","Promise a number you can beat, and prefilter every intro."],
+["offer","Keep the back-end upside","Saad: a commission on closed deals paid $40K from one deal. Retainer now, commission later.","$40,000 commission just last month from like one single freaking deal.","00:20:42","Add a success-fee line to every proposal."],
+["offer","Once it works, it's a tap","With autoresponders built, meetings flow into the calendar. He launched Singapore for Q1 and booked 15 meetings in 6 hours.","I can just turn on the tap and leads just flow like magic","00:15:09","Automate the first reply so no positive response waits on you."],
+["outreach","Speak the industry's pain in its own words","The thing he credits most for scaling fast. Not just lingo: jargon and mannerisms.","You have to articulate an industry's painoint.","00:11:42","Rewrite your first line using three words your buyer uses and you don't."],
+["outreach","Stop saying leads","Say \"R&D directors\", then get even more specific. \"Leads\" and \"appointments\" sound like everyone else.","stop saying I can get you appointments.","00:12:49","Search your copy for \"leads\" and \"appointments\" and replace each with the real job title or outcome."],
+["outreach","Use AI to learn the lingo","He doesn't know biotech or wealth management. AI lets him speak it.","we're able to use AI to able to speak the industry lingo.","00:12:42","Ask Claude for the 20 terms a buyer in your lane uses about their pain."],
+["outreach","In 50 words, the angles are used up","Everyone has tried every angle. The edge has to come from somewhere other than clever phrasing.","Everybody's tried every single angle.","00:12:03","Keep copy short and plain, and put your effort into who you send it to."],
+["arbitrage","Arbitrage 1: copy (overrated)","The hardest arbitrage. His copy is good, not groundbreaking: \"we just use AI\".","it's overrated in my opinion.","00:21:42","Set a time limit on copy edits, then send."],
+["arbitrage","Arbitrage 2: market and geography","Target the Middle East, Singapore, Switzerland, Australia, Japan or Hong Kong. They're pitched less than the US. The easiest one.","why are you targeting the US?","00:21:53","List two non-US markets where your buyers exist and note them for a later test."],
+["arbitrage","Arbitrage 3: lead source","Government filings, town directories, Yellow Pages, Google Maps instead of Sales Navigator. Those people are hit up less.","can you go for government filings?","00:22:15","Name the public source your list comes from that competitors don't use."],
+["arbitrage","Arbitrage 4: personal brand","\"If you're skeptical, please Google us.\" Prospects Google the client and trust follows.","if you're skeptical, please Google us.","00:22:39","Make sure a Google search of your name or brand shows something real."],
+["arbitrage","Arbitrage 5: generational and up-market","Older owners (60-65) in large-transaction industries: logistics, manufacturing, biotech, wealth management. To them a young operator looks like a genius, and they're more patient.","when you're the young guy, you're like the genius in their eyes.","00:23:23","Filter your list for owner age and deal size, and lead with what's new to them."],
+["arbitrage","Use every card in your wallet","Chamber of commerce, family capital, your youth, your location, being good on camera. Even inflated views impress older owners.","use every card you have in your wallet.","00:28:14","Write down three unfair advantages you have that you haven't used yet."],
+["arbitrage","Pick clients with big deal values","Their minimum package must be $20K. His clients average $150-200K. One closed deal pays for the whole 6-month contract.","You have to charge 20K.","00:24:27","Add a deal-size filter to your list before you send."],
+["pricing","Raise the price on every close","His ladder: $400, about $4K split, $4.6K paid in full, $6K, $8.6K a month. Next: 6-month and 1-year contracts.","we've continued to raised the bar.","00:04:08","Write your next three prices down before your next call."],
+["pricing","Say it with a straight face","Never undercharged, only overcharged. Say the number, don't flinch, let them say \"whoa\" and settle.","Do not flinch. Just say it.","00:27:52","Practise your price out loud twice, then stop talking after you say it."],
+["pricing","Tied to revenue? Any number works","If the service is directly tied to revenue, the number can be high.","if you're very directly tied to revenue, you can say any number.","00:27:23","Show the client's deal value next to your fee in every proposal."],
+["pricing","90-180 day contracts, not monthly","You need time to learn each client's industry. 30 days is too tight and kills morale. Saad: $8K minimum for 6 months cuts churn.","give yourself 90 days","00:19:08","Make 90 days your shortest term."],
+["calls","Calls are conversations: genuine curiosity","People sense conviction and sincerity. He hates robotic, scripted reps who ignore what the prospect just said.","I'm genuinely curious in their business.","00:25:21","Ask one follow-up question about the last thing they said before your next scripted one."],
+["calls","Care about the problem, not the money","Scripted reps think about the money, not the problem. Care about the prospect, and the money comes anyway.","you have to care about the prospect.","00:26:31","Before each call, write the prospect's biggest problem in one line."],
+["timing","Keep sending through December","He closed his biggest month in December. Only the 4-5 holiday days are slow.","I did close the most deal we ever closed in December.","00:16:23","Keep sending through December, pausing only the main holiday days."],
+["timing","Be in their head before Q1","Up-market buyers set budgets before Q1. Contact them in Q1 and they'll talk about Q3.","you have to be in people's mind before Q1.","00:17:19","Contact Q1 buyers in Q4."],
+["timing","Move warm prospects to WhatsApp","Grab their personal number, keep a personal touch, send voice notes. Many close a month after the call.","Grab their WhatsApp.","00:17:27","Ask every positive reply for a WhatsApp number and send a voice note within a day."],
+["scaling","Write SOPs","SOPs come first in his scaling plan.","I used writing a lot of SOPs.","00:17:51","Write the SOP for the task you repeat most this week."],
+["scaling","Hire, and say employee, not VA","He plans to hire through an executive-VA staffing agency at $2-3K a month including training. Never call them a VA.","never say VA, by the way. Always say employee.","00:18:00","List the first role you'd hand off and what it costs."],
+["scaling","Then content","Last in his scaling plan: more content.","Content hiring and SOPs.","00:18:34","Turn each win into one post."]
+];
+const T={mindset:"Mindset",offer:"Offer and fulfilment",outreach:"Outreach",arbitrage:"Arbitrage",pricing:"Pricing and contracts",calls:"Sales calls",timing:"Timing",scaling:"Scaling"};
+const B={adopt:"Adopt",test:"Test",leave:"Leave"};
+const K="saad-pb-400-27k-v1";
+const items=P.map((p,i)=>({id:"p"+(i+1),theme:p[0],title:p[1],said:p[2],quote:p[3],ts:p[4],act:p[5]}));
+let st={picks:{},notes:{}},theme="all";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const sec=t=>{const[h,m,s]=t.split(":").map(Number);return h*3600+m*60+s};
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+function load(d){if(d&&d.picks){st=d;return}try{const s=JSON.parse(localStorage.getItem(K)||"null");if(s&&s.picks)st=s}catch(e){}}
+function tally(){const n=items.length,c={adopt:0,test:0,leave:0};items.forEach(i=>{const b=st.picks[i.id];if(b)c[b]++});c.none=n-c.adopt-c.test-c.leave;
+$("tally").innerHTML=[["adopt","Adopt"],["test","Test"],["leave","Leave"],["none","Unsorted"]].map(([k,l])=>`<div class="row ${k}"><span>${l}</span><div class="bar"><i style="width:${c[k]/n*100}%"></i></div><b>${c[k]}</b></div>`).join("");}
+function chips(){$("chips").innerHTML=[["all","All"],...Object.entries(T)].map(([k,l])=>`<button type="button" class="chip" data-t="${k}" aria-pressed="${k===theme}">${l}</button>`).join("")}
+function render(){const q=$("q").value.trim().toLowerCase(),bk=$("bucket").value;
+const vis=items.filter(i=>(theme==="all"||i.theme===theme)&&(bk==="all"||(bk==="none"?!st.picks[i.id]:st.picks[i.id]===bk))&&(!q||(i.title+" "+i.said+" "+i.quote+" "+i.act+" "+(st.notes[i.id]||"")).toLowerCase().includes(q)));
+$("list").innerHTML=vis.length?vis.map(i=>{const b=st.picks[i.id]||"";const n=st.notes[i.id]||"";return `<article class="card ${b}" data-id="${i.id}">
+<div class="meta"><span>${T[i.theme]}</span><span>#${i.id.slice(1)}</span>${b?`<span>${B[b]}</span>`:""}</div>
+<h3>${esc(i.title)}</h3><p>${esc(i.said)}</p>
+<blockquote>"${esc(i.quote)}"<a href="https://www.youtube.com/watch?v=${V}&t=${sec(i.ts)}s">${i.ts.slice(3)}</a></blockquote>
+<p class="try">${esc(i.act)}</p>
+<div class="picks">${Object.entries(B).map(([k,l])=>`<button type="button" class="pick ${k}" data-b="${k}" aria-pressed="${b===k}">${l}</button>`).join("")}</div>
+<details${n?" open":""}><summary>My note${n?"":" (empty)"}</summary><textarea id="n-${i.id}" data-n="${i.id}" aria-label="Note on ${esc(i.title)}">${esc(n)}</textarea></details>
+</article>`}).join(""):`<div class="empty">No cards match. Clear the search or pick another filter.</div>`;
+tally();out()}
+function md(){const g=k=>items.filter(i=>st.picks[i.id]===k);let s="# From $400 to $27K playbook: my picks\n";
+for(const k of["adopt","test","leave"]){const L=g(k);s+=`\n## ${B[k]} (${L.length})\n`;s+=L.length?L.map(i=>`- ${i.title}${st.notes[i.id]?` | note: ${st.notes[i.id].replace(/\n+/g," ")}`:""}`).join("\n")+"\n":"- none yet\n"}
+const u=items.filter(i=>!st.picks[i.id]);s+=`\n## Unsorted (${u.length})\n`+u.map(i=>`- ${i.title}`).join("\n")+"\n";return s}
+function out(){$("out").textContent=md()}
+function start(d){load(d);chips();render()}
+$("chips").addEventListener("click",e=>{const c=e.target.closest("[data-t]");if(!c)return;theme=c.dataset.t;chips();render()});
+$("bucket").addEventListener("change",render);
+$("q").addEventListener("input",render);
+$("list").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b)return;const id=b.closest(".card").dataset.id;st.picks[id]=st.picks[id]===b.dataset.b?undefined:b.dataset.b;if(!st.picks[id])delete st.picks[id];save();const y=window.scrollY;render();window.scrollTo(0,y)});
+$("list").addEventListener("input",e=>{const id=e.target.dataset.n;if(!id)return;const v=e.target.value;if(v)st.notes[id]=v;else delete st.notes[id];save();tally();out()});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(md());$("msg").textContent="Copied."}catch(e){$("msg").textContent="Copy was blocked. Select the text below and copy it."}});
+$("reset").addEventListener("click",()=>{if($("reset").dataset.armed){st={picks:{},notes:{}};save();render();$("reset").textContent="Clear my picks";delete $("reset").dataset.armed;$("msg").textContent="Cleared."}else{$("reset").dataset.armed=1;$("reset").textContent="Click again to clear";$("msg").textContent=""}});
+addEventListener("claude:export",e=>e.detail.setRows("#list",items.map(i=>({Theme:T[i.theme],Principle:i.title,"What he said":i.said,Quote:i.quote,Time:i.ts,"Try this":i.act,"My pick":B[st.picks[i.id]]||"Unsorted","My note":st.notes[i.id]||""}))));
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
