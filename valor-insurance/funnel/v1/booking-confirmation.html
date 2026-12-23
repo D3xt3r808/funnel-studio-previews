@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- SPEC booking confirmation v1: hero (two cards with a BOOKED stamp, "You're booked", one line), three "what happens next" steps, footer. Nothing else. Fills the window on tall screens. -->
+<html lang="en">
+<head>
+<title>You're Booked | Valor Insurance Solutions</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/valor-logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600&family=Stardos+Stencil:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#072240;--navy-2:#0E3157;--navy-3:#16406F;--navy-deep:#030F1E;--red:#A31720;--red-hi:#C01E29;--paper:#F5F1E8;--paper-2:#EDE7DA;--ink:#072240;--body:#2B3A52;--muted:#5A6577;--line:rgba(7,34,64,.17);--line-soft:rgba(7,34,64,.09);
+  --w92:rgba(255,255,255,.92);--w72:rgba(255,255,255,.74);--w16:rgba(255,255,255,.16);--w08:rgba(255,255,255,.08);
+  --disp:"Archivo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--sten:"Stardos Stencil","Archivo",serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--spring:cubic-bezier(.32,.72,0,1)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--disp);font-size:19px;line-height:1.55;color:var(--body);background:var(--paper);-webkit-font-smoothing:antialiased}
+.bgCover,.bgCover.bg-fixed{background:var(--paper)!important}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ol,ul,figure{margin:0}
+h1,h2,h3{font-family:var(--disp);font-stretch:85%;font-weight:850;color:var(--ink);text-wrap:balance}
+.wrap{width:100%;max-width:1144px;margin:0 auto;padding:0 max(32px,env(safe-area-inset-left))}
+.navy{position:relative;overflow:hidden;color:var(--w92);background:radial-gradient(100% 90% at 50% -20%,#1A4A80,#0C2F58 32%,var(--navy) 64%,var(--navy-deep))}
+.navy>.wrap{position:relative}
+.flag{position:absolute;inset:0;background:url(assets/flag-stars.webp) 50% 0/cover no-repeat;opacity:.42;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 80%);mask-image:linear-gradient(to bottom,#000,transparent 80%)}
+h1{color:#fff;letter-spacing:-1px}
+h1 em{font-style:normal;background:var(--red);padding:.02em .24em .07em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.idc{position:relative;aspect-ratio:1.586;border-radius:11px;background:#fff;overflow:hidden;text-align:left;box-shadow:0 26px 40px -20px rgba(0,0,0,.7),0 0 0 1px rgba(7,34,64,.14)}
+.idc-bar{height:24%;display:flex;align-items:center;justify-content:space-between;padding:0 7%;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:#fff;white-space:nowrap}
+.va .idc-bar{background:var(--navy-3)}.mc .idc-bar{background:var(--red)}
+.idc-body{padding:6% 7% 0}
+.idc-body b{display:block;font-size:20px;font-weight:800;font-stretch:88%;line-height:1.1;color:var(--ink)}
+.idc-body span{display:block;margin-top:4px;font-size:14px;line-height:1.3;color:var(--body)}
+footer{background:var(--paper);padding:30px 0 36px;border-top:1px solid var(--line-soft)}
+footer .wrap{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:28px;align-items:center}
+footer img{width:88px}
+footer p{font-size:14px;line-height:1.55;color:var(--muted)}
+footer p+p{margin-top:6px}
+@media (max-width:860px){
+  body{font-size:18.5px}
+  .wrap{padding:0 max(20px,env(safe-area-inset-left))}
+  footer .wrap{display:block}footer img{margin-bottom:14px;width:80px}
+}
+.pg{min-height:100vh;display:flex;flex-direction:column}
+.pg main{flex:1;display:flex;flex-direction:column}
+.done{text-align:center;padding:44px 0 48px}
+.seal{position:relative;width:min(346px,100%);height:164px;margin:0 auto}
+.seal .idc{position:absolute;width:176px;border-radius:8px}
+.seal .idc-bar{font-size:8px;letter-spacing:.6px}
+.seal .idc-body b{font-size:15px}
+.seal .va{left:4px;top:4px;transform:rotate(-7deg)}
+.seal .mc{right:4px;top:12px;transform:rotate(5deg)}
+.stamp{position:absolute;left:50%;top:76%;transform:translate(-50%,-50%) rotate(-6deg);padding:4px;border:3px solid var(--red-hi);border-radius:5px;background:rgba(255,255,255,.96);box-shadow:0 14px 26px -12px rgba(0,0,0,.6)}
+.stamp span{display:block;border:1.5px solid var(--red-hi);border-radius:2px;padding:8px 18px 5px;font-family:var(--sten);font-size:30px;letter-spacing:3px;line-height:1;color:var(--red);text-transform:uppercase}
+.done h1{margin-top:34px;font-size:60px;line-height:1.05}
+.done h1 span{display:block}
+.done h1 span+span{margin-top:10px}
+.done .sub{margin:20px auto 0;max-width:29em;font-size:21px;line-height:1.48}
+.done .sub strong{color:#fff}
+.next{flex:1;padding:44px 0 52px;background:radial-gradient(120% 70% at 50% -10%,#FBF9F4,var(--paper) 50%,var(--paper-2))}
+.next h2{font-size:38px;line-height:1.05;letter-spacing:-.6px}
+.next ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.next li{padding:7px;border-radius:7px;background:rgba(7,34,64,.05);box-shadow:0 0 0 1px var(--line-soft)}
+.next li>div{height:100%;padding:24px;background:#fff;border-radius:3px;box-shadow:0 0 0 1px var(--line-soft),0 18px 30px -24px rgba(7,34,64,.35)}
+.next li b{font-family:var(--sten);font-size:30px;line-height:1;color:var(--red);letter-spacing:1px}
+.next li h3{margin-top:12px;font-size:23px;line-height:1.18}
+.next li p{margin-top:8px;font-size:18px;line-height:1.5}
+@media (prefers-reduced-motion:no-preference){.stamp{animation:st .6s .35s var(--spring) both}@keyframes st{from{opacity:0;transform:translate(-50%,-50%) rotate(-6deg) scale(1.7)}to{opacity:1;transform:translate(-50%,-50%) rotate(-6deg) scale(1)}}}
+@media (max-width:860px){
+  .done{padding:32px 0 38px}
+  .done h1{margin-top:28px;font-size:clamp(34px,9.6vw,50px);letter-spacing:-.8px}
+  .done .sub{font-size:19px;margin-top:16px}
+  .next{padding:36px 0 42px}
+  .next h2{font-size:31px}
+  .next ol{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:18px}
+  .next li>div{padding:20px}
+}
+</style>
+</head>
+<body>
+<div class="pg">
+<main>
+<section class="navy done" data-section="booked">
+  <div class="flag" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="seal" aria-hidden="true">
+      <div class="idc va"><div class="idc-bar"><span>Card 01</span></div><div class="idc-body"><b>VA Health Care</b></div></div>
+      <div class="idc mc"><div class="idc-bar"><span>Card 02</span></div><div class="idc-body"><b>Medicare Part A and B</b></div></div>
+      <div class="stamp"><span>Booked</span></div>
+    </div>
+    <h1><span data-hello>You're Booked.</span><span><em>Your Time With Ash Is Set.</em></span></h1>
+    <p class="sub">We'll send the details by <strong>text and email</strong>. Keep an eye out for a message from Valor Insurance Solutions.</p>
+  </div>
+</section>
+<section class="next" data-section="what-happens-next">
+  <div class="wrap">
+    <h2>What happens next</h2>
+    <ol>
+      <li><div><b>01</b><h3>Watch for our text and email.</h3><p>Your day and time come that way. If the email isn't in your inbox, check the spam folder.</p></div></li>
+      <li><div><b>02</b><h3>Set aside your Medicare mail.</h3><p>Don't sign it and don't toss it. Keep it next to you when you talk with Ash.</p></div></li>
+      <li><div><b>03</b><h3>Talk with Ash.</h3><p data-meet>Bring your questions. This time is about your own situation.</p></div></li>
+    </ol>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <img src="assets/valor-logo.webp" width="400" height="343" alt="Valor Insurance Solutions">
+    <div>
+      <p>Valor Insurance Solutions is not affiliated with, connected to or endorsed by the U.S. Department of Veterans Affairs, the U.S. government or the federal Medicare program. This class is for educational purposes. No plan-specific benefits or costs are discussed.</p>
+      <p>&copy; <span data-year>2026</span> Valor Insurance Solutions. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+</div>
+<script>
+/* ============ SETTINGS ============ */
+var CONFIG = {
+  MEETING_TYPE: ""   // "phone" or "video". Empty = the page says nothing about how you'll meet.
+};
+/* ================================== */
+(function(){
+  var d=document,$=function(s){return d.querySelector(s)};
+  $('[data-year]').textContent=new Date().getFullYear();
+  var meet={phone:"This is a phone call. Ash will call the number you gave us. Bring your questions.",video:"This is a video call. We'll send your link on the day. Bring your questions."}[CONFIG.MEETING_TYPE];
+  if(meet)$('[data-meet]').textContent=meet;
+  var seat={};try{seat=JSON.parse(sessionStorage.getItem('valor_seat')||'{}')}catch(e){}
+  var name=(new URLSearchParams(location.search).get('first_name')||seat.first_name||'').replace(/[<>]/g,'').trim().split(' ')[0];
+  if(name&&name.indexOf('{{')<0)$('[data-hello]').textContent="You're Booked, "+name.charAt(0).toUpperCase()+name.slice(1)+'.';
+})();
+</script>
+</body>
+</html>
