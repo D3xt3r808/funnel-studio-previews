@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<!-- SPEC booking v1: navy flag hero = headline + one line + calendar card (up to 1080px wide), all on the first screen, no logo or label above the headline. Below it: one paper section, the two cards beside three things to ask Ash. Then the footer. -->
+<html lang="en">
+<head>
+<title>Pick a Time With Ash | Valor Insurance Solutions</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="https://files.leadconnectorhq.com/file/6b2bd92939728eea044c3790/valor-logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600&family=Stardos+Stencil:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#072240;--navy-2:#0E3157;--navy-3:#16406F;--navy-deep:#030F1E;--red:#A31720;--red-hi:#C01E29;--paper:#F5F1E8;--paper-2:#EDE7DA;--ink:#072240;--body:#2B3A52;--muted:#5A6577;--line:rgba(7,34,64,.17);--line-soft:rgba(7,34,64,.09);
+  --w92:rgba(255,255,255,.92);--w72:rgba(255,255,255,.74);--w16:rgba(255,255,255,.16);--w08:rgba(255,255,255,.08);
+  --disp:"Archivo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--sten:"Stardos Stencil","Archivo",serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--spring:cubic-bezier(.32,.72,0,1)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--disp);font-size:19px;line-height:1.55;color:var(--body);background:var(--paper);-webkit-font-smoothing:antialiased}
+.bgCover,.bgCover.bg-fixed{background:var(--paper)!important}
+/* GHL full width: removes the padding and 1170px limit GHL puts around a custom code element, on desktop and phone. No editor changes needed. */
+html body .hl_page-preview--content .c-section,html body .hl_page-preview--content .c-section>.inner,html body .hl_page-preview--content .c-row,html body .hl_page-preview--content .c-row>.inner,html body .hl_page-preview--content .c-column,html body .hl_page-preview--content .c-column>.inner,html body .hl_page-preview--content .c-custom-code{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important}
+/* GHL also resets the body line spacing: BODY_LINE_HEIGHT = the page's own body line-height */
+html body{line-height:1.55!important}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ol,ul,figure{margin:0}
+h1,h2,h3{font-family:var(--disp);font-stretch:85%;font-weight:850;color:var(--ink);text-wrap:balance}
+.wrap{width:100%;max-width:1144px;margin:0 auto;padding:0 max(32px,env(safe-area-inset-left))}
+.navy{position:relative;overflow:hidden;color:var(--w92);background:radial-gradient(100% 90% at 50% -20%,#1A4A80,#0C2F58 32%,var(--navy) 64%,var(--navy-deep))}
+.navy>.wrap{position:relative}
+.flag{position:absolute;inset:0;background:url(https://files.leadconnectorhq.com/file/6b2bd9280d9ed86d4bd3c1cc/flag-stars.webp) 50% 0/cover no-repeat;opacity:.42;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 80%);mask-image:linear-gradient(to bottom,#000,transparent 80%)}
+h1{color:#fff;letter-spacing:-1px}
+h1 em{font-style:normal;background:var(--red);padding:.02em .24em .07em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.idc{position:relative;aspect-ratio:1.586;border-radius:11px;background:#fff;overflow:hidden;text-align:left;box-shadow:0 26px 40px -20px rgba(0,0,0,.7),0 0 0 1px rgba(7,34,64,.14)}
+.idc-bar{height:24%;display:flex;align-items:center;justify-content:space-between;padding:0 7%;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:#fff;white-space:nowrap}
+.va .idc-bar{background:var(--navy-3)}.mc .idc-bar{background:var(--red)}
+.idc-body{padding:6% 7% 0}
+.idc-body b{display:block;font-size:20px;font-weight:800;font-stretch:88%;line-height:1.1;color:var(--ink)}
+.idc-body span{display:block;margin-top:4px;font-size:14px;line-height:1.3;color:var(--body)}
+footer{background:var(--paper);padding:30px 0 36px;border-top:1px solid var(--line-soft)}
+footer .wrap{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:28px;align-items:center}
+footer img{width:88px}
+footer p{font-size:14px;line-height:1.55;color:var(--muted)}
+footer p+p{margin-top:6px}
+@media (max-width:860px){
+  body{font-size:18.5px}
+  .wrap{padding:0 max(20px,env(safe-area-inset-left))}
+  footer .wrap{display:block}footer img{margin-bottom:14px;width:80px}
+}
+.book{padding:26px 0 56px}
+.book h1{text-align:center;font-size:56px;line-height:1.06}
+.book .sub{margin:10px auto 0;text-align:center;font-size:20px;line-height:1.4;color:var(--w92)}
+.cal{margin-top:20px;padding:7px;border-radius:8px;background:var(--w16);box-shadow:0 0 0 1px var(--w16),0 50px 80px -40px rgba(0,0,0,.8)}
+.cal-in{background:#fff;border-radius:3px;overflow:hidden}
+.cal iframe{display:block;width:100%;border:0;min-height:640px}
+.ph{padding:90px 24px;text-align:center;color:var(--ink)}
+.ph img{width:88px;margin:0 auto;border-radius:50%}
+.ph b{display:block;margin-top:16px;font-size:26px;line-height:1.2}
+.ph p{margin:8px auto 0;max-width:26em;font-size:18px;color:var(--muted)}
+.ask{padding:56px 0 60px;background:radial-gradient(120% 70% at 50% -10%,#FBF9F4,var(--paper) 50%,var(--paper-2))}
+.ask .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:64px;align-items:center}
+.duo{position:relative;height:312px;max-width:390px}
+.duo .idc{position:absolute;width:76%}
+.duo .va{left:0;top:0}.duo .mc{right:0;bottom:0}
+.ask h2{font-size:42px;line-height:1.05;letter-spacing:-.7px}
+.ask ul{list-style:none;margin-top:20px;padding:0}
+.ask li{display:grid;grid-template-columns:34px minmax(0,1fr);padding:15px 0;border-top:1px solid var(--line)}
+.ask li svg{width:17px;height:17px;margin-top:6px;fill:var(--red)}
+.ask li b{display:block;color:var(--ink);font-size:21px;font-weight:800;font-stretch:90%;line-height:1.25}
+.ask li p{margin-top:3px;font-size:18px;line-height:1.45}
+.meet{margin-top:6px;padding:14px 18px;background:var(--navy);color:#fff;font-size:18px;font-weight:600;line-height:1.4}
+@media (min-width:861px) and (max-width:1160px){.book>.wrap{padding:0 10px}} /* keeps the calendar 980px+ so GHL uses its wide layout */
+@media (max-width:980px){.book h1{font-size:54px}.ask .wrap{column-gap:36px}}
+@media (max-width:860px){
+  .book{padding:16px 0 40px}
+  .book>.wrap{padding:0 12px}
+  .book h1{font-size:clamp(34px,9.2vw,46px);line-height:1.04;letter-spacing:-.8px}
+  .book .sub{margin-top:8px;font-size:18px;line-height:1.35}
+  .cal{margin-top:12px;padding:5px}
+  .ask{padding:40px 0 44px}
+  .ask .wrap{display:block}
+  .duo{height:auto;aspect-ratio:390/312;max-width:330px;margin:0 auto 32px}
+  .duo .idc-bar{font-size:8.5px;letter-spacing:.7px}.duo .idc-body b{font-size:18px}.duo .idc-body span{font-size:13px}
+  .ask h2{font-size:32px}
+  .ask li b{font-size:20px}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="navy book" data-section="booking">
+  <div class="flag" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1>Don't pay a Medicare penalty <em>for life.</em></h1>
+    <p class="sub">Pick a time to talk one-on-one with Ash.</p>
+    <div class="cal"><div class="cal-in" id="cal">
+<!-- ===== GHL CALENDAR START: replace everything down to GHL CALENDAR END with the embed code from GHL ===== -->
+<iframe src="https://lc.valorinsurancesolutions.com/widget/booking/kdWjqI8HvaLrM1AJ0iM1" allow="payment" style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="kdWjqI8HvaLrM1AJ0iM1_1798035170660" title="Pick a time with Ash"></iframe>
+<script src="https://lc.valorinsurancesolutions.com/js/form_embed.js" type="text/javascript"></script>
+<!-- ===== GHL CALENDAR END ===== -->
+    </div></div>
+  </div>
+</section>
+
+<section class="ask" data-section="what-to-ask">
+  <div class="wrap">
+    <div class="duo" role="img" aria-label="Two cards carried together: VA Health Care and Medicare">
+      <div class="idc va"><div class="idc-bar"><span>Card 01</span><span>Stays As It Is</span></div><div class="idc-body"><b>VA Health Care</b><span>Covers you at the VA.</span></div></div>
+      <div class="idc mc"><div class="idc-bar"><span>Card 02</span><span>Goes On Top</span></div><div class="idc-body"><b>Medicare Part A and B</b><span>Covers you everywhere else.</span></div></div>
+    </div>
+    <div>
+      <h2>Good things to ask Ash</h2>
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.9 7.5.8-5.6 5 1.6 7.4L12 17.9l-6.6 3.8L7 14.3l-5.6-5 7.5-.8z"/></svg><div><b>When is my 7-month window?</b><p>When you can sign up, and what it costs to miss it.</p></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.9 7.5.8-5.6 5 1.6 7.4L12 17.9l-6.6 3.8L7 14.3l-5.6-5 7.5-.8z"/></svg><div><b>How does Medicare fit with my VA care?</b><p>What the VA covers, what it doesn't, and where Medicare fills the gap.</p></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.9 7.5.8-5.6 5 1.6 7.4L12 17.9l-6.6 3.8L7 14.3l-5.6-5 7.5-.8z"/></svg><div><b>What if I have Tricare for Life or CHAMPVA?</b><p>What changes if you have either one.</p></div></li>
+      </ul>
+      <p class="meet" data-meet hidden></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <img src="https://files.leadconnectorhq.com/file/6b2bd92939728eea044c3790/valor-logo.webp" width="400" height="343" alt="Valor Insurance Solutions">
+    <div>
+      <p>Valor Insurance Solutions is not affiliated with, connected to or endorsed by the U.S. Department of Veterans Affairs, the U.S. government or the federal Medicare program. This class is for educational purposes. No plan-specific benefits or costs are discussed.</p>
+      <p>&copy; <span data-year>2026</span> Valor Insurance Solutions. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+<script>
+/* ============ SETTINGS ============ */
+var CONFIG = {
+  MEETING_TYPE: ""   // "phone" or "video". Empty = the page says nothing about how you'll meet.
+};
+/* ================================== */
+(function(){
+  var d=document,$=function(s){return d.querySelector(s)};
+  $('[data-year]').textContent=new Date().getFullYear();
+  var meet={phone:"This is a phone call. Ash will call the number you enter when you book.",video:"This is a video call. We'll send your link on the day."}[CONFIG.MEETING_TYPE];
+  if(meet){$('[data-meet]').textContent=meet;$('[data-meet]').hidden=false}
+  /* Contact details in the page link (?first_name=&email=&phone=) fill in the calendar form */
+  var f=$('#cal iframe');
+  if(f&&location.search.length>1){f.src+=(f.src.indexOf('?')>-1?'&':'?')+location.search.slice(1)}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "name": "Valor Insurance Solutions",
+  "note": "Copy code gives the version to paste into the GHL custom code element. The opt-in preview form doesn't send anything.",
+  "pages": [
+    {
+      "title": "1. Opt-in",
+      "status": "Webhook and redirect are in. The class date is still empty, so no date shows.",
+      "live": "https://info.valorinsurancesolutions.com/opt-in-page-page",
+      "code": "code/1-optin.txt",
+      "preview": "funnel/v1/"
+    },
+    {
+      "title": "2. Opt-in thank-you",
+      "status": "Has the Book a One-on-One button. The class date and join link are still empty.",
+      "live": "https://info.valorinsurancesolutions.com/thank-you-page-page",
+      "code": "code/2-confirmation.txt",
+      "preview": "funnel/v1/confirmation.html"
+    },
+    {
+      "title": "3. Booking",
+      "status": "Ash's live calendar: bookings made in the preview are real.",
+      "live": "https://info.valorinsurancesolutions.com/booking-page-page",
+      "code": "code/3-booking.txt",
+      "preview": "funnel/v1/booking.html"
+    },
+    {
+      "title": "4. Booking confirmation",
+      "status": "The calendar redirects here after a booking.",
+      "live": "https://info.valorinsurancesolutions.com/booking-confirmation-page",
+      "code": "code/4-booking-confirmation.txt",
+      "preview": "funnel/v1/booking-confirmation.html"
+    }
+  ]
+}
