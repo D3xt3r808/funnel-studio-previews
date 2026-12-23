@@ -1,15 +1,17 @@
 <!DOCTYPE html>
-<!-- SPEC client index: client name, one row per funnel page (title, live link, status, Copy code / Preview / Copy preview link), then one preview pane with a desktop/phone switch and an open-in-new-tab link. -->
+<!-- SPEC client index: client name with a Light/Dark button (dark by default, remembered), one row per funnel page (title, live link, status, last code change, Copy code / Preview / Copy preview link), then one preview pane with a desktop/phone switch and an open-in-new-tab link. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Valor Insurance Solutions: funnel pages</title>
+<script>try{if(localStorage.getItem("funnel-index-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 <style>
-:root{--ink:#14202e;--soft:#566272;--line:#d9dee5;--go:#1450c8}
+:root{color-scheme:dark;--bg:#0f141b;--ink:#e8edf3;--soft:#a3afbd;--line:#334050;--go:#2f6bdd;--link:#8ab4ff;--ring:#f4b41a}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--ink:#14202e;--soft:#566272;--line:#d9dee5;--go:#1450c8;--link:#1450c8;--ring:#b35c00}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 header,main{max-width:1320px;margin:0 auto;padding:28px 20px 0}
 h1{margin:0;font-size:34px;line-height:1.1;letter-spacing:-.5px}
 header p{margin:8px 0 0;color:var(--soft);max-width:70ch}
@@ -17,13 +19,16 @@ ul{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--line)}
 li{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
 h2{margin:0;font-size:20px;line-height:1.25}
 .t p{margin:2px 0 0;overflow-wrap:anywhere}.t .s{color:var(--soft)}
-a{color:var(--go)}
+.t .c{font-weight:600}
+a{color:var(--link)}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+#theme{flex:none}
 .b{display:flex;flex-wrap:wrap;gap:8px;flex:none}
-button,.open{font:600 15px/1 inherit;font-family:inherit;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button,.open{font:600 15px/1 inherit;font-family:inherit;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .copy{background:var(--go);border-color:var(--go);color:#fff;min-width:118px}
 button:disabled{opacity:.6;cursor:default}
 button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-:focus-visible{outline:3px solid #f4b41a;outline-offset:2px}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .bar b{margin-right:auto;font-size:20px}
 main{padding-bottom:40px}
@@ -34,23 +39,23 @@ iframe.phone{width:392px;max-width:100%;height:800px}
 </head>
 <body>
 <header>
-  <h1>Valor Insurance Solutions: funnel pages</h1>
+  <div class="top"><h1>Valor Insurance Solutions: funnel pages</h1><button type="button" id="theme">Light mode</button></div>
   <p>Copy code gives the version to paste into the GHL custom code element. The opt-in preview form doesn&#x27;t send anything.</p>
   <ul>
 <li data-preview="funnel/v1/" data-code="code/1-optin.txt">
-  <div class="t"><h2>1. Opt-in</h2><p><a href="https://info.valorinsurancesolutions.com/opt-in-page-page" target="_blank" rel="noopener">info.valorinsurancesolutions.com/opt-in-page-page</a></p><p class="s">Webhook and redirect are in. The class date is still empty, so no date shows.</p></div>
+  <div class="t"><h2>1. Opt-in</h2><p><a href="https://info.valorinsurancesolutions.com/opt-in-page-page" target="_blank" rel="noopener">info.valorinsurancesolutions.com/opt-in-page-page</a></p><p class="s">Webhook and redirect are in. The class date is still empty, so no date shows.</p><p class="c">Code changed 23 Dec 2026, 16:26: Images now load from GHL Media</p></div>
   <div class="b"><button class="copy" type="button" disabled>Loading</button><button class="see" type="button" aria-pressed="true">Preview</button><button class="link" type="button">Copy preview link</button></div>
 </li>
 <li data-preview="funnel/v1/confirmation.html" data-code="code/2-confirmation.txt">
-  <div class="t"><h2>2. Opt-in thank-you</h2><p><a href="https://info.valorinsurancesolutions.com/thank-you-page-page" target="_blank" rel="noopener">info.valorinsurancesolutions.com/thank-you-page-page</a></p><p class="s">Has the Book a One-on-One button. The class date and join link are still empty.</p></div>
+  <div class="t"><h2>2. Opt-in thank-you</h2><p><a href="https://info.valorinsurancesolutions.com/thank-you-page-page" target="_blank" rel="noopener">info.valorinsurancesolutions.com/thank-you-page-page</a></p><p class="s">Has the Book a One-on-One button. The class date and join link are still empty.</p><p class="c">Code changed 23 Dec 2026, 16:32: Book a One-on-One button points to the live booking page</p></div>
   <div class="b"><button class="copy" type="button" disabled>Loading</button><button class="see" type="button" aria-pressed="false">Preview</button><button class="link" type="button">Copy preview link</button></div>
 </li>
 <li data-preview="funnel/v1/booking.html" data-code="code/3-booking.txt">
-  <div class="t"><h2>3. Booking</h2><p><a href="https://info.valorinsurancesolutions.com/booking-page-page" target="_blank" rel="noopener">info.valorinsurancesolutions.com/booking-page-page</a></p><p class="s">Ash&#x27;s live calendar: bookings made in the preview are real.</p></div>
+  <div class="t"><h2>3. Booking</h2><p><a href="https://info.valorinsurancesolutions.com/booking-page-page" target="_blank" rel="noopener">info.valorinsurancesolutions.com/booking-page-page</a></p><p class="s">Ash&#x27;s live calendar: bookings made in the preview are real.</p><p class="c">Code changed 23 Dec 2026, 16:32: Leftover sample calendar styling removed (Ash&#x27;s calendar was already in)</p></div>
   <div class="b"><button class="copy" type="button" disabled>Loading</button><button class="see" type="button" aria-pressed="false">Preview</button><button class="link" type="button">Copy preview link</button></div>
 </li>
 <li data-preview="funnel/v1/booking-confirmation.html" data-code="code/4-booking-confirmation.txt">
-  <div class="t"><h2>4. Booking confirmation</h2><p><a href="https://info.valorinsurancesolutions.com/booking-confirmation-page" target="_blank" rel="noopener">info.valorinsurancesolutions.com/booking-confirmation-page</a></p><p class="s">The calendar redirects here after a booking.</p></div>
+  <div class="t"><h2>4. Booking confirmation</h2><p><a href="https://info.valorinsurancesolutions.com/booking-confirmation-page" target="_blank" rel="noopener">info.valorinsurancesolutions.com/booking-confirmation-page</a></p><p class="s">The calendar redirects here after a booking.</p><p class="c">Code changed 23 Dec 2026, 16:26: Images now load from GHL Media</p></div>
   <div class="b"><button class="copy" type="button" disabled>Loading</button><button class="see" type="button" aria-pressed="false">Preview</button><button class="link" type="button">Copy preview link</button></div>
 </li>
   </ul>
@@ -61,6 +66,14 @@ iframe.phone{width:392px;max-width:100%;height:800px}
 </main>
 <script>
 (function(){
+  var root=document.documentElement,tb=document.getElementById('theme');
+  function label(){tb.textContent=root.dataset.theme==='light'?'Dark mode':'Light mode'}
+  tb.addEventListener('click',function(){
+    if(root.dataset.theme==='light')delete root.dataset.theme;else root.dataset.theme='light';
+    try{localStorage.setItem('funnel-index-theme',root.dataset.theme||'dark')}catch(e){}
+    label();
+  });
+  label();
   var rows=[].slice.call(document.querySelectorAll('li[data-code]')),view=document.getElementById('view'),now=document.getElementById('now'),open=document.getElementById('open');
   function flash(b,t){var o=b.dataset.t||(b.dataset.t=b.textContent);b.textContent=t;setTimeout(function(){b.textContent=o},1800)}
   function copy(b,text){navigator.clipboard.writeText(text).then(function(){flash(b,'Copied')},function(){flash(b,'Copy failed')})}

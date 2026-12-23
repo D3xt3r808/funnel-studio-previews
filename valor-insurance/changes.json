@@ -1,0 +1,22 @@
+{
+  "code/1-optin.txt": {
+    "hash": "e7b12fe19e72e8e9abd0753d0919ab707dd80c2c1c7827979b1f7b6cb2259add",
+    "time": "23 Dec 2026, 16:26",
+    "note": "Images now load from GHL Media"
+  },
+  "code/2-confirmation.txt": {
+    "hash": "745a7c2235b4769062976084e9dfdee5242767bd53f70fde33787ccbb3edba03",
+    "time": "23 Dec 2026, 16:32",
+    "note": "Book a One-on-One button points to the live booking page"
+  },
+  "code/3-booking.txt": {
+    "hash": "eaa8899e8df92434325773228427c201211b5fd83cb64af1e78bddec27875961",
+    "time": "23 Dec 2026, 16:32",
+    "note": "Leftover sample calendar styling removed (Ash's calendar was already in)"
+  },
+  "code/4-booking-confirmation.txt": {
+    "hash": "b2293053b50bd1ca1be56a458c85479ad58acc62e8ea8784f188bedf0c7259bf",
+    "time": "23 Dec 2026, 16:26",
+    "note": "Images now load from GHL Media"
+  }
+}
