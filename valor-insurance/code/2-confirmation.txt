@@ -175,7 +175,7 @@ var CONFIG = {
   TZ_LABEL: "Eastern",      // e.g. "Eastern"
   TZ: "America/New_York",            // matching zone name, e.g. "America/New_York". Keeps the time right for every visitor.
   JOIN_URL: "",      // webinar link, added to the calendar entry when set
-  BOOKING_URL: "/booking-page-page"    // booking page. Empty = the button is hidden.
+  BOOKING_URL: "/booking-page-429389"    // booking page. Empty = the button is hidden.
 };
 (function(){
   var d=document,$=function(s){return d.querySelector(s)};

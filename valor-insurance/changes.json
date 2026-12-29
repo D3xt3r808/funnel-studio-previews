@@ -1,13 +1,13 @@
 {
   "code/1-optin.txt": {
-    "hash": "e7b12fe19e72e8e9abd0753d0919ab707dd80c2c1c7827979b1f7b6cb2259add",
-    "time": "23 Dec 2026, 16:26",
-    "note": "Images now load from GHL Media"
+    "hash": "0fad31b1716c0540b9351aa099b26db06c2b0e074a1f31bac4351cdf0a40d30d",
+    "time": "29 Dec 2026, 18:37",
+    "note": "Links updated to the current GHL page URLs"
   },
   "code/2-confirmation.txt": {
-    "hash": "745a7c2235b4769062976084e9dfdee5242767bd53f70fde33787ccbb3edba03",
-    "time": "23 Dec 2026, 16:32",
-    "note": "Book a One-on-One button points to the live booking page"
+    "hash": "7fb4e6d2b84af6aba5987da34b8e67860ebf3039ed7ac6e7464b30ca6cfc5f68",
+    "time": "29 Dec 2026, 18:37",
+    "note": "Links updated to the current GHL page URLs"
   },
   "code/3-booking.txt": {
     "hash": "eaa8899e8df92434325773228427c201211b5fd83cb64af1e78bddec27875961",

@@ -751,7 +751,7 @@ var CONFIG = {
   TZ_LABEL: "Eastern",      // e.g. "Eastern". Shown after the time.
   TZ: "America/New_York",            // matching zone name, e.g. "America/New_York". Keeps the time right for every visitor.
   WEBHOOK: "https://services.leadconnectorhq.com/hooks/wrCkSdcRMbYlGMsJKnx7/webhook-trigger/126f54ef-de4d-4432-8ab4-6c068a1a4cad",       // GoHighLevel inbound webhook URL. Empty = safe preview (nothing is sent).
-  THANKS: "/thank-you-page-page"
+  THANKS: "/thank-you-page"
 };
 /* ============================================================================ */
 (function(){

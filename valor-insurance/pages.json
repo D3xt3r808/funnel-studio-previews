@@ -5,21 +5,21 @@
     {
       "title": "1. Opt-in",
       "status": "Webhook and redirect are in. The class date is still empty, so no date shows.",
-      "live": "https://info.valorinsurancesolutions.com/opt-in-page-page",
+      "live": "https://info.valorinsurancesolutions.com/opt-in-page",
       "code": "code/1-optin.txt",
       "preview": "funnel/v1/"
     },
     {
       "title": "2. Opt-in thank-you",
       "status": "Has the Book a One-on-One button. The class date and join link are still empty.",
-      "live": "https://info.valorinsurancesolutions.com/thank-you-page-page",
+      "live": "https://info.valorinsurancesolutions.com/thank-you-page",
       "code": "code/2-confirmation.txt",
       "preview": "funnel/v1/confirmation.html"
     },
     {
       "title": "3. Booking",
       "status": "Ash's live calendar: bookings made in the preview are real.",
-      "live": "https://info.valorinsurancesolutions.com/booking-page-page",
+      "live": "https://info.valorinsurancesolutions.com/booking-page-429389",
       "code": "code/3-booking.txt",
       "preview": "funnel/v1/booking.html"
     },
