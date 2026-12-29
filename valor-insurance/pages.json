@@ -11,7 +11,7 @@
     },
     {
       "title": "2. Opt-in thank-you",
-      "status": "Says Tuesday at 7 PM ET. Has the Book a One-on-One button.",
+      "status": "Says Tuesday at 7 PM ET.",
       "live": "https://info.valorinsurancesolutions.com/thank-you-page",
       "code": "code/2-confirmation.txt",
       "preview": "funnel/v1/confirmation.html"
