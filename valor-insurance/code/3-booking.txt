@@ -316,13 +316,13 @@ html body{line-height:1.6!important}
 
 <section class="work" data-section="what-to-ask">
   <div class="wrap two">
-    <div class="man"><img src="https://d3xt3r808.github.io/funnel-studio-previews/valor-insurance/funnel/v1/assets/t65-cupcakes.webp" width="1300" height="1404" loading="lazy" alt="A man shrugging, holding two cupcakes with 65 candles"></div>
+    <div class="man"><img src="https://files.leadconnectorhq.com/file/6b33fcab9c6e341a5f8a750b/t65-cupcakes.webp" width="1300" height="1404" loading="lazy" alt="A man shrugging, holding two cupcakes with 65 candles"></div>
     <div class="stack">
       <h2>Not sure what to ask? Start here.</h2>
       <ol class="ask">
-        <li><span>1</span><div><h3>When do I sign up?</h3><p>How to find your own seven months, and how to tell if you're allowed to wait.</p></div></li>
-        <li><span>2</span><div><h3>How do I get my coverage?</h3><p>Original Medicare or Medicare Advantage. What each one does, and how to tell which fits you.</p></div></li>
-        <li><span>3</span><div><h3>What covers the rest?</h3><p>After the deductible, Part B generally pays 80%. The other 20% is yours.</p></div></li>
+        <li><span>1</span><div><h3>When does my window close?</h3><p>There's a date on the calendar with your name on it. Nobody calls to remind you.</p></div></li>
+        <li><span>2</span><div><h3>Does my work coverage count?</h3><p>Some coverage protects you from the Medicare penalty. Some only looks like it does.</p></div></li>
+        <li><span>3</span><div><h3>What would I owe in a bad year?</h3><p>After a deductible, Part B generally pays 80%. The other 20% is yours, with no yearly limit.</p></div></li>
       </ol>
       <p data-meet hidden></p>
     </div>

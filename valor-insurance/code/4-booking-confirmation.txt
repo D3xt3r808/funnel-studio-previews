@@ -305,15 +305,15 @@ html body{line-height:1.6!important}
     <h1><b data-hello>You're booked.</b><span>Your time with Ash is set.</span></h1>
     <p>We'll send the details by <strong>text and email</strong>. Look for a message from Valor Insurance Solutions.</p>
   </div></div>
-  <picture class="shot"><source media="(max-width:860px)" srcset="https://d3xt3r808.github.io/funnel-studio-previews/valor-insurance/funnel/v1/assets/t65-close-phone.webp"><img src="https://d3xt3r808.github.io/funnel-studio-previews/valor-insurance/funnel/v1/assets/t65-close-desktop.webp" width="2200" height="1466" alt="A thrilled man hugging two giant balloons that spell 65"></picture>
+  <picture class="shot"><source media="(max-width:860px)" srcset="https://files.leadconnectorhq.com/file/6b33fcab2af8f74da2c30b03/t65-close-phone.webp"><img src="https://files.leadconnectorhq.com/file/6b33fcab2af8f74da2c30b0d/t65-close-desktop.webp" width="2200" height="1466" alt="A thrilled man hugging two giant balloons that spell 65"></picture>
 </section>
 <section class="next sky" data-section="what-happens-next">
   <div class="wrap">
     <h2>What happens next</h2>
     <ol>
       <li><span>1</span><div><h3>Watch for our text and email</h3><p>Your day and time come that way. If you don't see the email, check your spam folder.</p></div></li>
-      <li><span>2</span><div><h3>Set your Medicare mail aside</h3><p>Don't sign it and don't toss it. Keep it next to you when you talk with Ash.</p></div></li>
-      <li><span>3</span><div><h3>Talk with Ash</h3><p data-meet>Bring your questions. This time is about your own situation.</p></div></li>
+      <li><span>2</span><div><h3>Have three things nearby</h3><p>The month you turn 65, your pile of Medicare mail, and your spouse. Ash will tell you what matters and what's junk.</p></div></li>
+      <li><span>3</span><div><h3>Talk with Ash</h3><p data-meet>You don't need to understand Medicare before you talk. That's his job.</p></div></li>
     </ol>
   </div>
 </section>

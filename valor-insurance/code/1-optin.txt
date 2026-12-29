@@ -275,8 +275,8 @@ html body .hl_page-preview--content .c-section,html body .hl_page-preview--conte
 html body{line-height:1.6!important}
 .c strong{white-space:nowrap} /* GHL breaks +$209 onto two lines on phones */
 </style>
-<link rel="preload" as="image" href="https://d3xt3r808.github.io/funnel-studio-previews/valor-insurance/funnel/v1/assets/t65-hero-desktop.webp" media="(min-width:861px)">
-<link rel="preload" as="image" href="https://d3xt3r808.github.io/funnel-studio-previews/valor-insurance/funnel/v1/assets/t65-hero-phone.webp" media="(max-width:860px)">
+<link rel="preload" as="image" href="https://files.leadconnectorhq.com/file/6b33fcabe7483253a7b5b270/t65-hero-desktop.webp" media="(min-width:861px)">
+<link rel="preload" as="image" href="https://files.leadconnectorhq.com/file/6b33fcadbb7ba87f650afadf/t65-hero-phone.webp" media="(max-width:860px)">
 </head>
 <body>
 <main>
@@ -290,13 +290,13 @@ html body{line-height:1.6!important}
     </div>
     <div class="by by-d" style="--i:4"><img src="https://files.leadconnectorhq.com/file/6b2bd9280d9ed86d4bd3c1cb/ash-chip.webp" alt="" width="160" height="160"><p><b>Taught by Ash</b>Valor Insurance Solutions. Not affiliated with the U.S. government or the federal Medicare program.</p></div>
   </div>
-  <picture class="shot"><source media="(max-width:860px)" srcset="https://d3xt3r808.github.io/funnel-studio-previews/valor-insurance/funnel/v1/assets/t65-hero-phone.webp"><img src="https://d3xt3r808.github.io/funnel-studio-previews/valor-insurance/funnel/v1/assets/t65-hero-desktop.webp" width="2200" height="1466" alt="A worried-looking man hugging two giant balloons that spell 65" fetchpriority="high"></picture>
+  <picture class="shot"><source media="(max-width:860px)" srcset="https://files.leadconnectorhq.com/file/6b33fcadbb7ba87f650afadf/t65-hero-phone.webp"><img src="https://files.leadconnectorhq.com/file/6b33fcabe7483253a7b5b270/t65-hero-desktop.webp" width="2200" height="1466" alt="A worried-looking man hugging two giant balloons that spell 65" fetchpriority="high"></picture>
   <div class="by by-m" style="--i:4"><img src="https://files.leadconnectorhq.com/file/6b2bd9280d9ed86d4bd3c1cb/ash-chip.webp" alt="" width="160" height="160"><p><b>Taught by Ash</b>Valor Insurance Solutions. Not affiliated with the U.S. government or the federal Medicare program.</p></div>
 </section>
 
 <section class="pad">
   <div class="wrap two">
-    <div class="frame rv"><img src="https://d3xt3r808.github.io/funnel-studio-previews/valor-insurance/funnel/v1/assets/t65-letter.webp" width="1300" height="1365" loading="lazy" alt="A couple at their kitchen table, puzzling over a letter"></div>
+    <div class="frame rv"><img src="https://files.leadconnectorhq.com/file/6b33fcadbb7ba87f650afae9/t65-letter.webp" width="1300" height="1365" loading="lazy" alt="A couple at their kitchen table, puzzling over a letter"></div>
     <div class="stack rv" style="--i:1">
       <h2>Everybody is going to mail you. Nobody is going to explain it.</h2>
       <p class="lede">You turn 65 and the mail starts. Postcards. Plan booklets. Phone calls from people you've never met. Every one of them wants you to pick something.</p>
@@ -315,7 +315,7 @@ html body{line-height:1.6!important}
     <div class="months rv">
       <p class="mn"><b>Sign up before your birthday month,</b> and Part B can start the month you turn 65.</p>
       <div class="m "><b>3</b><span>months before</span></div><div class="m "><b>2</b><span>months before</span></div><div class="m "><b>1</b><span>month before</span></div>
-      <div class="bday"><img src="https://d3xt3r808.github.io/funnel-studio-previews/valor-insurance/funnel/v1/assets/t65-cake.webp" width="1000" height="867" loading="lazy" alt="A birthday cake with 65 candles"><p>The Month You Turn 65</p></div>
+      <div class="bday"><img src="https://files.leadconnectorhq.com/file/6b33fcabbb7ba87f650afa6a/t65-cake.webp" width="1000" height="867" loading="lazy" alt="A birthday cake with 65 candles"><p>The Month You Turn 65</p></div>
       <div class="m after"><b>1</b><span>month after</span></div><div class="m after"><b>2</b><span>months after</span></div><div class="m after"><b>3</b><span>months after</span></div>
       <p class="mn"><b>Sign up now or in the 3 months after,</b> and Part B starts the next month.</p>
     </div>
@@ -360,7 +360,7 @@ html body{line-height:1.6!important}
 
 <section class="work">
   <div class="wrap two">
-    <div class="man"><img src="https://d3xt3r808.github.io/funnel-studio-previews/valor-insurance/funnel/v1/assets/t65-cupcakes.webp" width="1300" height="1404" loading="lazy" alt="A man shrugging, holding two cupcakes with 65 candles"></div>
+    <div class="man"><img src="https://files.leadconnectorhq.com/file/6b33fcab9c6e341a5f8a750b/t65-cupcakes.webp" width="1300" height="1404" loading="lazy" alt="A man shrugging, holding two cupcakes with 65 candles"></div>
     <div class="stack">
       <h2 class="rv">Still working at&nbsp;65? The rules are different for you.</h2>
       <p class="lede rv">You may be able to wait on Part B with no penalty. It depends on where your coverage comes from.</p>
@@ -387,7 +387,7 @@ html body{line-height:1.6!important}
 
 <section class="pad sky for">
   <div class="wrap">
-    <div class="big rv"><img src="https://d3xt3r808.github.io/funnel-studio-previews/valor-insurance/funnel/v1/assets/t65-couple.webp" width="1800" height="1202" loading="lazy" alt="A smiling couple reading a letter together"></div>
+    <div class="big rv"><img src="https://files.leadconnectorhq.com/file/6b33fcab106016a016951f05/t65-couple.webp" width="1800" height="1202" loading="lazy" alt="A smiling couple reading a letter together"></div>
     <div class="card rv">
       <h2>Come together. Your spouse has the same questions.</h2>
       <div><h3>This class is for you if</h3><ul><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>You're turning 65 in the next 12 months.</span></li><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>You worked past 65 and you're getting Medicare soon.</span></li><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>You've gotten Medicare mail and don't know what to do with it.</span></li><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>You're not sure if you have to sign up, or when.</span></li></ul></div>
@@ -397,11 +397,11 @@ html body{line-height:1.6!important}
 </section>
 
 <section class="pad faq">
-  <div class="wrap"><h2 class="rv">Questions people ask first</h2><div class="list"><details open><summary>Do I get Medicare automatically at 65?<i></i></summary><p>Only if you're already getting Social Security benefits. If you're not, you have to sign up yourself.</p></details><details><summary>I'm still working. Does this apply to me?<i></i></summary><p>Yes. Whether you can wait on Part B depends on the coverage you have through work. We'll walk through it.</p></details><details><summary>Is someone going to sell me something?<i></i></summary><p>The class is education. If you want help with your own situation afterward, you can book a one-on-one with Ash. That's your call.</p></details><details><summary>What does it cost?<i></i></summary><p>Nothing.</p></details><details><summary>I'm not good with computers.<i></i></summary><p>You can call in by phone and just listen.</p></details><details><summary>What if I already turned 65?<i></i></summary><p>Come anyway. There may still be options, and the sooner you know the better.</p></details></div></div>
+  <div class="wrap"><h2 class="rv">Questions people ask first</h2><div class="list"><details open><summary>Do I get Medicare automatically at 65?<i></i></summary><p>Only if you're already getting Social Security benefits. If you're not, you have to sign up yourself.</p></details><details><summary>I paid into Medicare my whole life. Am I covered?<i></i></summary><p>Partly. You earned your Medicare, and nobody is taking that away. But it was never built to pay for everything. After a deductible, Part B generally pays 80% of your doctor and outpatient bills. The other 20% is yours.</p></details><details><summary>I'm still working. Does this apply to me?<i></i></summary><p>Yes. Whether you can wait on Part B depends on the coverage you have through work. We'll walk through it.</p></details><details><summary>Is Part B the only deadline?<i></i></summary><p>No. When your Part B starts at 65 or later, you get 6 months to buy a Medicare Supplement plan without answering a single health question. After that, in most states, a company can turn you down over your health.</p></details><details><summary>Does my spouse need their own Medicare?<i></i></summary><p>Yes. Medicare doesn't come as a couple. They have a date of their own, so bring them.</p></details><details><summary>Is someone going to sell me something?<i></i></summary><p>The class is education. If you want help with your own situation afterward, you can book a one-on-one with Ash. That's your call.</p></details><details><summary>What does it cost?<i></i></summary><p>Nothing.</p></details><details><summary>I'm not good with computers.<i></i></summary><p>You can call in by phone and just listen.</p></details><details><summary>What if I already turned 65?<i></i></summary><p>Come anyway. There may still be options, and the sooner you know the better.</p></details></div></div>
 </section>
 
 <section class="close">
-  <picture class="shot"><source media="(max-width:860px)" srcset="https://d3xt3r808.github.io/funnel-studio-previews/valor-insurance/funnel/v1/assets/t65-close-phone.webp"><img src="https://d3xt3r808.github.io/funnel-studio-previews/valor-insurance/funnel/v1/assets/t65-close-desktop.webp" width="2200" height="1466" loading="lazy" alt="The same man, now thrilled, hugging his 65 balloons"></picture>
+  <picture class="shot"><source media="(max-width:860px)" srcset="https://files.leadconnectorhq.com/file/6b33fcab2af8f74da2c30b03/t65-close-phone.webp"><img src="https://files.leadconnectorhq.com/file/6b33fcab2af8f74da2c30b0d/t65-close-desktop.webp" width="2200" height="1466" loading="lazy" alt="The same man, now thrilled, hugging his 65 balloons"></picture>
   <div class="wrap"><div class="copy rv">
     <h2>Turn 65 knowing exactly what to do.</h2>
     <p>Thirty minutes now beats a penalty you pay for the rest of your life.</p>
@@ -412,7 +412,7 @@ html body{line-height:1.6!important}
 <footer><div class="wrap"><img src="https://files.leadconnectorhq.com/file/6b2bd92939728eea044c3790/valor-logo.webp" alt="Valor Insurance Solutions" width="400" height="343"><div><p>Valor Insurance Solutions is not affiliated with, connected to or endorsed by the U.S. government or the federal Medicare program. This class is for educational purposes. No plan-specific benefits or costs are discussed.</p><p>&copy; <span data-year>2026</span> Valor Insurance Solutions. All rights reserved.</p></div></div></footer>
 
 <dialog id="dlg" aria-labelledby="dt">
-  <div class="dh"><h2 id="dt">Save Your Seat</h2><p>The Turning 65 Medicare class. Bring your spouse.</p>
+  <div class="dh"><h2 id="dt">Save Your Seat</h2><p>The Turning 65 Medicare class. Tuesday at 7 PM ET, on Zoom. Bring your spouse.</p>
   <button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
   <form id="reg" novalidate>
     <div class="f"><label for="full_name">Full Name</label><input id="full_name" name="full_name" autocomplete="name" aria-describedby="e1"><p class="err" id="e1">Please add your first and last name.</p></div>
