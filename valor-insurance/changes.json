@@ -1,22 +1,22 @@
 {
   "code/1-optin.txt": {
-    "hash": "0fad31b1716c0540b9351aa099b26db06c2b0e074a1f31bac4351cdf0a40d30d",
-    "time": "29 Dec 2026, 18:37",
-    "note": "Links updated to the current GHL page URLs"
+    "hash": "5c114915aa29f940d815b14707f4d1136f4e5e39281942be5838c39fb81f2202",
+    "time": "29 Dec 2026, 19:56",
+    "note": "Redesigned to the Turning 65 theme"
   },
   "code/2-confirmation.txt": {
-    "hash": "7fb4e6d2b84af6aba5987da34b8e67860ebf3039ed7ac6e7464b30ca6cfc5f68",
-    "time": "29 Dec 2026, 18:37",
-    "note": "Links updated to the current GHL page URLs"
+    "hash": "6af3458ceffa142dfcaa10e3ab0258168bbef7a041e2272548e153372fa0be49",
+    "time": "29 Dec 2026, 19:54",
+    "note": "Redesigned to the Turning 65 theme"
   },
   "code/3-booking.txt": {
-    "hash": "eaa8899e8df92434325773228427c201211b5fd83cb64af1e78bddec27875961",
-    "time": "23 Dec 2026, 16:32",
-    "note": "Leftover sample calendar styling removed (Ash's calendar was already in)"
+    "hash": "fe02d75f32b49a7e56555bb486050e01417a44399b4aeeefe378b5773a6ecd59",
+    "time": "29 Dec 2026, 19:54",
+    "note": "Redesigned to the Turning 65 theme"
   },
   "code/4-booking-confirmation.txt": {
-    "hash": "b2293053b50bd1ca1be56a458c85479ad58acc62e8ea8784f188bedf0c7259bf",
-    "time": "23 Dec 2026, 16:26",
-    "note": "Images now load from GHL Media"
+    "hash": "5b2746c589a08100ec2f1028b6fa0df718908ddd39b55421f5c7aea7d1c923b6",
+    "time": "29 Dec 2026, 19:57",
+    "note": "Redesigned to the Turning 65 theme"
   }
 }
