@@ -1,0 +1,41 @@
+{
+  "name": "Miss Insurance Solutions (Wendy Bradford)",
+  "note": "Copy code gives the version to paste into the GHL custom code element. The preview forms don't send anything. Images still load from this preview site: 12 to upload to GHL Media before launch.",
+  "pages": [
+    {
+      "title": "1. Opt-in (main)",
+      "status": "Javier's page. Still needed: webhook, first class date.",
+      "live": "",
+      "code": "code/1-optin.txt",
+      "preview": "funnel/v1/"
+    },
+    {
+      "title": "1b. Opt-in (Javier's second version)",
+      "status": "Use this OR page 1, not both. Same settings. Still needed: webhook, first class date.",
+      "live": "",
+      "code": "code/1b-optin-v2.txt",
+      "preview": "funnel/v1/optin-v2.html"
+    },
+    {
+      "title": "2. Opt-in thank-you",
+      "status": "Javier's page. Still needed: first class date.",
+      "live": "",
+      "code": "code/2-confirmation.txt",
+      "preview": "funnel/v1/confirmation.html"
+    },
+    {
+      "title": "3. Booking",
+      "status": "New page, needs review. Still needed: calendar embed code.",
+      "live": "",
+      "code": "code/3-booking.txt",
+      "preview": "funnel/v1/booking.html"
+    },
+    {
+      "title": "4. Booking confirmation",
+      "status": "New page, needs review. The calendar redirects here after a booking.",
+      "live": "",
+      "code": "code/4-booking-confirmation.txt",
+      "preview": "funnel/v1/booking-confirmation.html"
+    }
+  ]
+}

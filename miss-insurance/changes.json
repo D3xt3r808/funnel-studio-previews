@@ -1,0 +1,27 @@
+{
+  "code/1-optin.txt": {
+    "hash": "d9b0ee44f23880148c263b28daedb1b64ee9ee3c16039cc6df9bd262b1aaaf50",
+    "time": "31 Dec 2026, 15:41",
+    "note": "First version"
+  },
+  "code/1b-optin-v2.txt": {
+    "hash": "49c7d90c650e563ce6a2c6383f0ecdf61844232bd120be8f45df7073ea07a97f",
+    "time": "31 Dec 2026, 15:41",
+    "note": "First version"
+  },
+  "code/2-confirmation.txt": {
+    "hash": "894a7160f7bce72ecb0079ecb373a812fbf2243a8b17c3657b4efeb795c69e85",
+    "time": "31 Dec 2026, 15:41",
+    "note": "First version"
+  },
+  "code/3-booking.txt": {
+    "hash": "38b65a2dc10cf1c660b6502f6f9b122cb501b69947730e6213dd282865d5b64f",
+    "time": "31 Dec 2026, 15:43",
+    "note": "First version, logo and card fixes"
+  },
+  "code/4-booking-confirmation.txt": {
+    "hash": "8d142e29fd103d6567bf44e97d528d9948992c7e95fa8b7fe1ec393780110d9f",
+    "time": "31 Dec 2026, 15:43",
+    "note": "First version, logo and card fixes"
+  }
+}
