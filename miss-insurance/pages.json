@@ -25,7 +25,7 @@
     },
     {
       "title": "3. Booking",
-      "status": "New page, needs review. Still needed: calendar embed code.",
+      "status": "Wendy's live calendar: bookings made in the preview are real.",
       "live": "",
       "code": "code/3-booking.txt",
       "preview": "funnel/v1/booking.html"
