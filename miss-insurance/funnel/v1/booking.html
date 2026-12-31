@@ -50,6 +50,9 @@ footer p+p{margin-top:6px}
 .cal{margin-top:20px;padding:7px;border-radius:8px;background:var(--w16);box-shadow:0 0 0 1px var(--w16),0 50px 80px -40px rgba(0,0,0,.8)}
 .cal-in{background:#fff;border-radius:3px;overflow:hidden}
 .cal iframe{display:block;width:100%;border:0;min-height:640px}
+/* GHL puts blank white above and below its calendar (64px + 21px in the wide layout). Trim only that. */
+@media (min-width:792px){.cal iframe{margin:-17px 0}}
+@media (min-width:1001px){.cal iframe{margin:-65px 0 -22px}}
 .ph{padding:90px 24px;text-align:center;color:var(--ink)}
 .ph img{width:88px;margin:0 auto;border-radius:50%}
 .ph b{display:block;margin-top:16px;font-size:26px;line-height:1.2}

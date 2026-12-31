@@ -26,14 +26,14 @@
     {
       "title": "3. Booking",
       "status": "Wendy's live calendar: bookings made in the preview are real.",
-      "live": "",
+      "live": "https://go.missinsurance.org/booking-page",
       "code": "code/3-booking.txt",
       "preview": "funnel/v1/booking.html"
     },
     {
       "title": "4. Booking confirmation",
       "status": "New page, needs review. The calendar redirects here after a booking.",
-      "live": "",
+      "live": "https://go.missinsurance.org/booking-confirmation-page",
       "code": "code/4-booking-confirmation.txt",
       "preview": "funnel/v1/booking-confirmation.html"
     }
