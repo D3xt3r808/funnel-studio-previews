@@ -114,7 +114,7 @@ footer p+p{margin-top:6px}
   <div class="wrap">
     <img src="https://d3xt3r808.github.io/funnel-studio-previews/miss-insurance/funnel/v1/assets/miss-insurance-logo.webp" width="624" height="344" alt="Miss Insurance Solutions">
     <div>
-      <p>Miss Insurance Solutions is not affiliated with, connected to or endorsed by the U.S. Department of Veterans Affairs, the U.S. government or the federal Medicare program. This class is for educational purposes. No plan-specific benefits or costs are discussed.</p>
+      <p>Miss Insurance Solutions is not affiliated with, connected to or endorsed by the U.S. Department of Veterans Affairs, the U.S. government or the federal Medicare program.</p>
       <p>&copy; <span data-year>2026</span> Miss Insurance Solutions, LLC. All rights reserved.</p>
     </div>
   </div>

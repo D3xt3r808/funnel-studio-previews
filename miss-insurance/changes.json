@@ -15,13 +15,13 @@
     "note": "First version"
   },
   "code/3-booking.txt": {
-    "hash": "38b65a2dc10cf1c660b6502f6f9b122cb501b69947730e6213dd282865d5b64f",
-    "time": "31 Dec 2026, 15:43",
-    "note": "First version, logo and card fixes"
+    "hash": "4e94aebc0cf70c13c99f3d38181dd908090e21618ccc9c4dc86f32c941de4577",
+    "time": "31 Dec 2026, 15:48",
+    "note": "Footer: took the class wording off the two booking pages"
   },
   "code/4-booking-confirmation.txt": {
-    "hash": "8d142e29fd103d6567bf44e97d528d9948992c7e95fa8b7fe1ec393780110d9f",
-    "time": "31 Dec 2026, 15:43",
-    "note": "First version, logo and card fixes"
+    "hash": "57d804860a03d52b842c3f2d9caa37db323c2229dcdfe8e647532d4c8ddabe12",
+    "time": "31 Dec 2026, 15:48",
+    "note": "Footer: took the class wording off the two booking pages"
   }
 }
