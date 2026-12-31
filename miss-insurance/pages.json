@@ -1,17 +1,17 @@
 {
   "name": "Miss Insurance Solutions (Wendy Bradford)",
-  "note": "Copy code gives the version to paste into the GHL custom code element. The preview forms don't send anything. Images still load from this preview site: 12 to upload to GHL Media before launch.",
+  "note": "Copy code gives the version to paste into the GHL custom code element. The preview forms don't send anything.",
   "pages": [
     {
       "title": "1. Opt-in (main)",
-      "status": "Javier's page. Still needed: webhook, first class date.",
+      "status": "Javier's page. Still needed: first class date.",
       "live": "",
       "code": "code/1-optin.txt",
       "preview": "funnel/v1/"
     },
     {
       "title": "1b. Opt-in (Javier's second version)",
-      "status": "Use this OR page 1, not both. Same settings. Still needed: webhook, first class date.",
+      "status": "Use this OR page 1, not both. Same settings. Still needed: first class date.",
       "live": "",
       "code": "code/1b-optin-v2.txt",
       "preview": "funnel/v1/optin-v2.html"

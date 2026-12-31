@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<link rel="icon" href="https://d3xt3r808.github.io/funnel-studio-previews/miss-insurance/funnel/v1/assets/icon.png">
+<link rel="icon" href="https://files.leadconnectorhq.com/file/6b3661f0f47d85f2c0c0556b/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;500;600;700&family=Stardos+Stencil:wght@700&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;color:var(--ink);text-wrap:bala
 .wrap{width:100%;max-width:1144px;margin:0 auto;padding:0 max(32px,env(safe-area-inset-left))}
 .navy{position:relative;overflow:hidden;color:var(--w92);background:radial-gradient(100% 90% at 50% -20%,#1A4A80,#0C2F58 32%,var(--navy) 64%,var(--navy-deep))}
 .navy>.wrap{position:relative}
-.flag{position:absolute;inset:0;background:url(https://d3xt3r808.github.io/funnel-studio-previews/miss-insurance/funnel/v1/assets/flag-stars.webp) 50% 0/cover no-repeat;opacity:.42;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 80%);mask-image:linear-gradient(to bottom,#000,transparent 80%)}
+.flag{position:absolute;inset:0;background:url(https://files.leadconnectorhq.com/file/6b3661f1f62fe44ca652eacb/flag-stars.webp) 50% 0/cover no-repeat;opacity:.42;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 80%);mask-image:linear-gradient(to bottom,#000,transparent 80%)}
 h1{color:#fff;letter-spacing:-1px}
 h1 em{font-style:normal;background:var(--red);padding:.02em .24em .07em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .idc{position:relative;aspect-ratio:1.586;border-radius:11px;background:#fff;overflow:hidden;text-align:left;box-shadow:0 26px 40px -20px rgba(0,0,0,.7),0 0 0 1px rgba(7,34,64,.14)}
@@ -112,7 +112,7 @@ footer p+p{margin-top:6px}
 </main>
 <footer>
   <div class="wrap">
-    <img src="https://d3xt3r808.github.io/funnel-studio-previews/miss-insurance/funnel/v1/assets/miss-insurance-logo.webp" width="624" height="344" alt="Miss Insurance Solutions">
+    <img src="https://files.leadconnectorhq.com/file/6b3661f38dff9dec6a5d2f16/miss-insurance-logo.webp" width="624" height="344" alt="Miss Insurance Solutions">
     <div>
       <p>Miss Insurance Solutions is not affiliated with, connected to or endorsed by the U.S. Department of Veterans Affairs, the U.S. government or the federal Medicare program.</p>
       <p>&copy; <span data-year>2026</span> Miss Insurance Solutions, LLC. All rights reserved.</p>

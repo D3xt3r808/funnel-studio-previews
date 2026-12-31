@@ -7,11 +7,11 @@
 <title>Free Medicare Class for Veterans Turning 65 | Miss Insurance Solutions</title>
 <meta name="description" content="A free 30-minute class for veterans turning 65 in the next 12 months. Keep your VA care, add Medicare with no penalty, and see how the Part B giveback works.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="https://d3xt3r808.github.io/funnel-studio-previews/miss-insurance/funnel/v1/assets/icon.png">
+<link rel="icon" href="https://files.leadconnectorhq.com/file/6b3661f0f47d85f2c0c0556b/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;500;600;700&family=Stardos+Stencil:wght@700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="https://d3xt3r808.github.io/funnel-studio-previews/miss-insurance/funnel/v1/assets/vet-portrait.webp" imagesrcset="https://d3xt3r808.github.io/funnel-studio-previews/miss-insurance/funnel/v1/assets/vet-portrait-640.webp 640w, https://d3xt3r808.github.io/funnel-studio-previews/miss-insurance/funnel/v1/assets/vet-portrait.webp 1120w" imagesizes="(max-width:980px) 88vw, 500px">
+<link rel="preload" as="image" href="https://files.leadconnectorhq.com/file/6b3661f4f62fe44ca652eb41/vet-portrait.webp" imagesrcset="https://files.leadconnectorhq.com/file/6b3661f3c836a0016e2977c0/vet-portrait-640.webp 640w, https://files.leadconnectorhq.com/file/6b3661f4f62fe44ca652eb41/vet-portrait.webp 1120w" imagesizes="(max-width:980px) 88vw, 500px">
 <style>
 /* Tokens: American red, white and navy for the veteran audience. Wendy keeps her logo, headshot, Montserrat and Open Sans. */
 :root{
@@ -89,7 +89,7 @@ h1,h2,h3{font-family:var(--disp);font-stretch:88%;font-weight:800;color:var(--in
 /* ---------- HERO ---------- */
 .hero{position:relative;overflow:hidden;color:var(--w92);
   background:radial-gradient(90% 80% at 16% -10%,#184577,#0C2F58 30%,var(--navy) 62%,var(--navy-deep))}
-.hero-flag{position:absolute;inset:0 0 0 34%;background:url(https://d3xt3r808.github.io/funnel-studio-previews/miss-insurance/funnel/v1/assets/flag-stars.webp) 60% 30%/cover no-repeat;opacity:.5;
+.hero-flag{position:absolute;inset:0 0 0 34%;background:url(https://files.leadconnectorhq.com/file/6b3661f1f62fe44ca652eacb/flag-stars.webp) 60% 30%/cover no-repeat;opacity:.5;
   -webkit-mask-image:linear-gradient(100deg,transparent 4%,#000 62%);mask-image:linear-gradient(100deg,transparent 4%,#000 62%)}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:220px;background:linear-gradient(to bottom,transparent,rgba(3,15,30,.86));pointer-events:none}
 .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 496px;column-gap:76px;align-items:start;padding-bottom:72px}
@@ -282,7 +282,7 @@ h2 em{font-style:normal;color:#fff;background:var(--red);padding:.06em .3em .1em
 
 /* Close */
 .close{position:relative;overflow:hidden;text-align:center;color:var(--w92);background:radial-gradient(100% 90% at 50% -20%,#1A4A80,#0C2F58 32%,var(--navy) 64%,var(--navy-deep))}
-.close-flag{position:absolute;inset:0;background:url(https://d3xt3r808.github.io/funnel-studio-previews/miss-insurance/funnel/v1/assets/flag-stars.webp) 50% 0/cover no-repeat;opacity:.42;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 74%);mask-image:linear-gradient(to bottom,#000,transparent 74%)}
+.close-flag{position:absolute;inset:0;background:url(https://files.leadconnectorhq.com/file/6b3661f1f62fe44ca652eacb/flag-stars.webp) 50% 0/cover no-repeat;opacity:.42;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 74%);mask-image:linear-gradient(to bottom,#000,transparent 74%)}
 .close .wrap{position:relative;padding-top:118px;padding-bottom:112px;display:flex;flex-direction:column;align-items:center}
 .close h2{font-size:58px;max-width:15em}
 .bday{width:min(680px,100%);margin-top:44px}
@@ -577,7 +577,7 @@ h2{font-size:48px;font-weight:800;line-height:1.08;letter-spacing:-1.5px;text-wr
 .sit-photo{margin-bottom:0}
 .sit{padding:120px 0 128px}
 .vaq{position:relative;display:grid;grid-template-columns:36% minmax(0,1fr);background:#fff}
-.vaq-flag{background:url(https://d3xt3r808.github.io/funnel-studio-previews/miss-insurance/funnel/v1/assets/flag-stripes.webp) 50% 60%/cover;min-height:560px}
+.vaq-flag{background:url(https://files.leadconnectorhq.com/file/6b3661f0e776ee36945ec368/flag-stripes.webp) 50% 60%/cover;min-height:560px}
 .vaq-t{align-self:center;padding:88px max(32px,calc((100vw - 1264px)/2 + 32px)) 88px 84px}
 .vaq figcaption{font-family:var(--disp);font-weight:700;font-size:20px;color:var(--red)}
 .vaq blockquote{margin:22px 0 0;font-family:var(--disp);font-weight:700;font-size:44px;line-height:1.2;letter-spacing:-1.2px;color:var(--ink);text-wrap:pretty}
@@ -623,7 +623,7 @@ h2{font-size:48px;font-weight:800;line-height:1.08;letter-spacing:-1.5px;text-wr
 .host-n{margin-top:26px;font-size:19px}.host-n b{color:var(--ink)}
 .faq{background:var(--paper)}
 .close{text-align:left}
-.close-img{position:absolute;inset:0;background:url(https://d3xt3r808.github.io/funnel-studio-previews/miss-insurance/funnel/v1/assets/flag-stripes.webp) 50% 30%/cover}
+.close-img{position:absolute;inset:0;background:url(https://files.leadconnectorhq.com/file/6b3661f0e776ee36945ec368/flag-stripes.webp) 50% 30%/cover}
 .close::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--navy-deep) 0,rgba(5,24,46,.95) 44%,rgba(5,24,46,.35) 78%,rgba(5,24,46,.12))}
 .close .wrap{z-index:2;align-items:flex-start;padding-top:140px;padding-bottom:140px}
 .close h2{font-size:54px;max-width:12.5em}
@@ -673,7 +673,7 @@ footer{background:#fff}
   <div class="wrap hero-grid">
     <div class="copy">
       <div class="top">
-        <div class="plate"><img src="https://d3xt3r808.github.io/funnel-studio-previews/miss-insurance/funnel/v1/assets/miss-insurance-logo.webp" width="624" height="344" alt="Miss Insurance Solutions"></div>
+        <div class="plate"><img src="https://files.leadconnectorhq.com/file/6b3661f38dff9dec6a5d2f16/miss-insurance-logo.webp" width="624" height="344" alt="Miss Insurance Solutions"></div>
         <p class="label rise"><span>Free 30-Minute Class <b>For Veterans</b></span></p>
       </div>
       <h1><span class="rise d1">Veterans: one Medicare mistake at 65 can cost you every month for the rest of your life.</span><span class="h-pay rise d2"><em>Here's how to avoid it and keep every VA benefit you earned.</em></span></h1>
@@ -683,7 +683,7 @@ footer{background:#fff}
         <p class="risk" data-under>30 minutes. No cost. Watch online or call in.</p>
       </div>
       <div class="hostline rise d5">
-        <img src="https://d3xt3r808.github.io/funnel-studio-previews/miss-insurance/funnel/v1/assets/wendy-chip.webp" width="200" height="200" alt="Wendy Bradford of Miss Insurance Solutions">
+        <img src="https://files.leadconnectorhq.com/file/6b3661f42c13dcc97ff07a9b/wendy-chip.webp" width="200" height="200" alt="Wendy Bradford of Miss Insurance Solutions">
         <div><b>Taught by Wendy Bradford</b><span>Independent insurance advisor on the Mississippi Gulf Coast. Not affiliated with the VA or the federal Medicare program.</span></div>
       </div>
     </div>
@@ -691,7 +691,7 @@ footer{background:#fff}
     <div class="vis rise d2" aria-hidden="true">
       <figure class="frame">
         <span class="tab">Turning 65</span>
-        <img src="https://d3xt3r808.github.io/funnel-studio-previews/miss-insurance/funnel/v1/assets/vet-portrait.webp" srcset="https://d3xt3r808.github.io/funnel-studio-previews/miss-insurance/funnel/v1/assets/vet-portrait-640.webp 640w, https://d3xt3r808.github.io/funnel-studio-previews/miss-insurance/funnel/v1/assets/vet-portrait.webp 1120w" sizes="(max-width:980px) 88vw, 500px" width="1120" height="1400" alt="">
+        <img src="https://files.leadconnectorhq.com/file/6b3661f4f62fe44ca652eb41/vet-portrait.webp" srcset="https://files.leadconnectorhq.com/file/6b3661f3c836a0016e2977c0/vet-portrait-640.webp 640w, https://files.leadconnectorhq.com/file/6b3661f4f62fe44ca652eb41/vet-portrait.webp 1120w" sizes="(max-width:980px) 88vw, 500px" width="1120" height="1400" alt="">
         <p class="cap"><b>Keep both.</b>The Two-Card Plan</p>
       </figure>
       <div class="stamp"><div><small>Part B Late Penalty</small><b>+10%</b><small>Per Year You Wait</small></div></div>
@@ -714,7 +714,7 @@ footer{background:#fff}
       <p>Here's what nobody tells you. VA care is not counted as coverage for Medicare Part B. If you skip Part B now and want it later, Medicare adds a penalty to your premium. It goes up for every year you waited, and it stays on for as long as you have Part B.</p>
     </div>
     <figure class="sit-photo rv">
-      <div class="bez"><img src="https://d3xt3r808.github.io/funnel-studio-previews/miss-insurance/funnel/v1/assets/letter.webp" srcset="https://d3xt3r808.github.io/funnel-studio-previews/miss-insurance/funnel/v1/assets/letter-900.webp 900w, https://d3xt3r808.github.io/funnel-studio-previews/miss-insurance/funnel/v1/assets/letter.webp 1520w" sizes="(max-width:980px) 92vw, 560px" width="1520" height="1140" loading="lazy" alt="A man in his sixties reading a letter at his table at home"></div>
+      <div class="bez"><img src="https://files.leadconnectorhq.com/file/6b3661f01ef20fbecb0f433d/letter.webp" srcset="https://files.leadconnectorhq.com/file/6b3661f0c947df0c087485b6/letter-900.webp 900w, https://files.leadconnectorhq.com/file/6b3661f01ef20fbecb0f433d/letter.webp 1520w" sizes="(max-width:980px) 92vw, 560px" width="1520" height="1140" loading="lazy" alt="A man in his sixties reading a letter at his table at home"></div>
       <blockquote class="kick">The veterans who get hit with it didn't do anything wrong. They just weren't told.</blockquote>
     </figure>
   </div>
@@ -767,7 +767,7 @@ footer{background:#fff}
 <section class="sec fit">
   <div class="wrap">
     <div class="fit-grid">
-      <figure class="fit-photo rv"><div class="bez"><img src="https://d3xt3r808.github.io/funnel-studio-previews/miss-insurance/funnel/v1/assets/vets-talking.webp" width="1500" height="1052" loading="lazy" alt="A veteran in his sixties smiling while talking with a fellow service member"></div></figure>
+      <figure class="fit-photo rv"><div class="bez"><img src="https://files.leadconnectorhq.com/file/6b3661f4f47d85f2c0c0562d/vets-talking.webp" width="1500" height="1052" loading="lazy" alt="A veteran in his sixties smiling while talking with a fellow service member"></div></figure>
       <div class="rv">
         <h2>This class is for you if</h2>
         <ul>
@@ -781,7 +781,7 @@ footer{background:#fff}
     </div>
     <div class="spouse on-navy rv">
       <div class="spouse-in">
-        <figure><img src="https://d3xt3r808.github.io/funnel-studio-previews/miss-insurance/funnel/v1/assets/couple.webp" width="1400" height="1120" loading="lazy" alt="A husband and wife in their sixties watching together on a laptop at home"></figure>
+        <figure><img src="https://files.leadconnectorhq.com/file/6b3661f0c947df0c087485aa/couple.webp" width="1400" height="1120" loading="lazy" alt="A husband and wife in their sixties watching together on a laptop at home"></figure>
         <div class="spouse-t">
           <p class="label"><span>Spouses Welcome</span></p>
           <h3>We recommend bringing your spouse.</h3>
@@ -794,7 +794,7 @@ footer{background:#fff}
 
 <section class="sec inst">
   <div class="wrap host">
-    <figure class="host-ph rv"><img src="https://d3xt3r808.github.io/funnel-studio-previews/miss-insurance/funnel/v1/assets/wendy.webp" width="1122" height="1402" loading="lazy" alt="Wendy Bradford, founder of Miss Insurance Solutions"></figure>
+    <figure class="host-ph rv"><img src="https://files.leadconnectorhq.com/file/6b3661f42c13dcc97ff07b07/wendy.webp" width="1122" height="1402" loading="lazy" alt="Wendy Bradford, founder of Miss Insurance Solutions"></figure>
     <div class="host-t rv">
       <h2>Your teacher is Wendy Bradford.</h2>
       <p class="host-bio">Wendy founded Miss Insurance Solutions and teaches this class herself. She helps veterans, military retirees and their spouses across the Mississippi Gulf Coast and Northwest Florida see how Medicare works next to their VA care, in plain English.</p>
@@ -830,7 +830,7 @@ footer{background:#fff}
 
 <footer>
   <div class="wrap">
-    <img src="https://d3xt3r808.github.io/funnel-studio-previews/miss-insurance/funnel/v1/assets/miss-insurance-logo.webp" width="624" height="344" loading="lazy" alt="Miss Insurance Solutions">
+    <img src="https://files.leadconnectorhq.com/file/6b3661f38dff9dec6a5d2f16/miss-insurance-logo.webp" width="624" height="344" loading="lazy" alt="Miss Insurance Solutions">
     <div>
       <p>Miss Insurance Solutions is not affiliated with, connected to or endorsed by the U.S. Department of Veterans Affairs, the U.S. government or the federal Medicare program. This class is for educational purposes. No plan-specific benefits or costs are discussed.</p>
       <p>&copy; <span data-year>2026</span> Miss Insurance Solutions, LLC. All rights reserved.</p>
@@ -867,7 +867,7 @@ var CONFIG = {
   EVENT_START: "",   // class date and time, e.g. "2027-01-14T18:00:00-05:00". Empty = no date shown anywhere.
   TZ_LABEL: "Central",      // e.g. "Eastern". Shown after the time.
   TZ: "America/Chicago",            // matching zone name, e.g. "America/New_York". Keeps the time right for every visitor.
-  WEBHOOK: "",       // GoHighLevel inbound webhook URL. Empty = safe preview (nothing is sent).
+  WEBHOOK: "https://services.leadconnectorhq.com/hooks/x6Pb2EMWsfyNgIEk9kOh/webhook-trigger/c2dd7a05-85da-45b4-9d94-a81061d0fef7",       // GoHighLevel inbound webhook URL. Empty = safe preview (nothing is sent).
   THANKS: "/thank-you-page"
 };
 /* ============================================================================ */

@@ -1,27 +1,27 @@
 {
   "code/1-optin.txt": {
-    "hash": "d9b0ee44f23880148c263b28daedb1b64ee9ee3c16039cc6df9bd262b1aaaf50",
-    "time": "31 Dec 2026, 15:41",
-    "note": "First version"
+    "hash": "ee4f1acffdddab2920cbccbef10c95df23b6741bef889b46f5e534668bba6400",
+    "time": "31 Dec 2026, 16:26",
+    "note": "Images load from GHL Media; webhook added to the opt-in pages"
   },
   "code/1b-optin-v2.txt": {
-    "hash": "49c7d90c650e563ce6a2c6383f0ecdf61844232bd120be8f45df7073ea07a97f",
-    "time": "31 Dec 2026, 15:41",
-    "note": "First version"
+    "hash": "3716872b4896dd2f898db91caf19ac32c55d31d7a059d00f8ac43fff3822abd9",
+    "time": "31 Dec 2026, 16:26",
+    "note": "Images load from GHL Media; webhook added to the opt-in pages"
   },
   "code/2-confirmation.txt": {
-    "hash": "894a7160f7bce72ecb0079ecb373a812fbf2243a8b17c3657b4efeb795c69e85",
-    "time": "31 Dec 2026, 15:41",
-    "note": "First version"
+    "hash": "66c69465d65f06bca980ce6bd365d89eea8070f171fb15e140bcaa940f048815",
+    "time": "31 Dec 2026, 16:26",
+    "note": "Images load from GHL Media; webhook added to the opt-in pages"
   },
   "code/3-booking.txt": {
-    "hash": "4e94aebc0cf70c13c99f3d38181dd908090e21618ccc9c4dc86f32c941de4577",
-    "time": "31 Dec 2026, 15:48",
-    "note": "Footer: took the class wording off the two booking pages"
+    "hash": "5f8505939ef29fba2f0303ce0c75f72441b3cae058af8a2283863677ed3d209b",
+    "time": "31 Dec 2026, 16:26",
+    "note": "Images load from GHL Media; webhook added to the opt-in pages"
   },
   "code/4-booking-confirmation.txt": {
-    "hash": "57d804860a03d52b842c3f2d9caa37db323c2229dcdfe8e647532d4c8ddabe12",
-    "time": "31 Dec 2026, 15:48",
-    "note": "Footer: took the class wording off the two booking pages"
+    "hash": "306b4960b67088a20e3fa13b00464edec3cf13eeec33e7294eb592d26742d70a",
+    "time": "31 Dec 2026, 16:26",
+    "note": "Images load from GHL Media; webhook added to the opt-in pages"
   }
 }

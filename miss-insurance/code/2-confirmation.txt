@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Your Seat Is Saved | Miss Insurance Solutions</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="https://d3xt3r808.github.io/funnel-studio-previews/miss-insurance/funnel/v1/assets/icon.png">
+<link rel="icon" href="https://files.leadconnectorhq.com/file/6b3661f0f47d85f2c0c0556b/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;500;600;700&family=Stardos+Stencil:wght@700&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@ h1,h2,h3{font-stretch:86%;font-weight:850;color:var(--ink);text-wrap:balance}
 .label{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:2.4px;text-transform:uppercase;color:var(--muted)}
 .label b{font-weight:600;color:var(--ink)}
 .top{position:relative;overflow:hidden;color:var(--w92);background:radial-gradient(100% 90% at 50% -20%,#1A4A80,#0C2F58 32%,var(--navy) 64%,var(--navy-deep))}
-.flag{position:absolute;inset:0;background:url(https://d3xt3r808.github.io/funnel-studio-previews/miss-insurance/funnel/v1/assets/flag-stars.webp) 50% 0/cover no-repeat;opacity:.42;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 80%);mask-image:linear-gradient(to bottom,#000,transparent 80%)}
+.flag{position:absolute;inset:0;background:url(https://files.leadconnectorhq.com/file/6b3661f1f62fe44ca652eacb/flag-stars.webp) 50% 0/cover no-repeat;opacity:.42;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 80%);mask-image:linear-gradient(to bottom,#000,transparent 80%)}
 .top .wrap{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:84px}
 .plate{background:#fff;padding:14px 16px 20px;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px))}
 .plate img{width:96px}
@@ -121,7 +121,7 @@ li h3{font-size:20px}
 <section class="top">
   <div class="flag" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="plate"><img src="https://d3xt3r808.github.io/funnel-studio-previews/miss-insurance/funnel/v1/assets/miss-insurance-logo.webp" width="624" height="344" alt="Miss Insurance Solutions"></div>
+    <div class="plate"><img src="https://files.leadconnectorhq.com/file/6b3661f38dff9dec6a5d2f16/miss-insurance-logo.webp" width="624" height="344" alt="Miss Insurance Solutions"></div>
     <div class="ok" aria-hidden="true"><span>Seat Confirmed</span></div>
     <h1><span class="rise" data-hello>You're In.</span><span class="em rise d1"><i>Your Seat Is Saved.</i></span></h1>
     <p class="sub rise d2" data-sub>We'll send the day, the time and your link by <strong>text and email</strong>. Keep an eye out for a message from Miss Insurance Solutions.</p>
