@@ -12,14 +12,14 @@
     {
       "title": "1b. Opt-in (Javier's second version)",
       "status": "Use this OR page 1, not both. Same settings. Still needed: first class date.",
-      "live": "",
+      "live": "https://go.missinsurance.org/opt-in-page",
       "code": "code/1b-optin-v2.txt",
       "preview": "funnel/v1/optin-v2.html"
     },
     {
       "title": "2. Opt-in thank-you",
       "status": "Javier's page. Still needed: first class date.",
-      "live": "",
+      "live": "https://go.missinsurance.org/opt-in-thank-you-page",
       "code": "code/2-confirmation.txt",
       "preview": "funnel/v1/confirmation.html"
     },

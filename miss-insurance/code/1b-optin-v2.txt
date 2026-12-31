@@ -868,7 +868,7 @@ var CONFIG = {
   TZ_LABEL: "Central",      // e.g. "Eastern". Shown after the time.
   TZ: "America/Chicago",            // matching zone name, e.g. "America/New_York". Keeps the time right for every visitor.
   WEBHOOK: "https://services.leadconnectorhq.com/hooks/x6Pb2EMWsfyNgIEk9kOh/webhook-trigger/c2dd7a05-85da-45b4-9d94-a81061d0fef7",       // GoHighLevel inbound webhook URL. Empty = safe preview (nothing is sent).
-  THANKS: "/thank-you-page"
+  THANKS: "https://go.missinsurance.org/opt-in-thank-you-page"
 };
 /* ============================================================================ */
 (function(){

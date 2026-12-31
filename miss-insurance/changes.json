@@ -1,13 +1,13 @@
 {
   "code/1-optin.txt": {
-    "hash": "ee4f1acffdddab2920cbccbef10c95df23b6741bef889b46f5e534668bba6400",
-    "time": "31 Dec 2026, 16:26",
-    "note": "Images load from GHL Media; webhook added to the opt-in pages"
+    "hash": "225b62f1b4a380b5e4c68b65bf4c4c0343f226ff70c87e124d12572c38d043f6",
+    "time": "31 Dec 2026, 17:51",
+    "note": "Opt-in now redirects to the live thank-you page"
   },
   "code/1b-optin-v2.txt": {
-    "hash": "3716872b4896dd2f898db91caf19ac32c55d31d7a059d00f8ac43fff3822abd9",
-    "time": "31 Dec 2026, 16:26",
-    "note": "Images load from GHL Media; webhook added to the opt-in pages"
+    "hash": "4764f388e9055e89bf7635537ecc76fdea02127d0d250c1e8ddcc20cef91f308",
+    "time": "31 Dec 2026, 17:51",
+    "note": "Opt-in now redirects to the live thank-you page"
   },
   "code/2-confirmation.txt": {
     "hash": "66c69465d65f06bca980ce6bd365d89eea8070f171fb15e140bcaa940f048815",
