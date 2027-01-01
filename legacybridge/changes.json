@@ -1,0 +1,22 @@
+{
+  "code/1-optin.txt": {
+    "hash": "be61512d7d2baf262a03bcd2a6532c27af23889e9dacdf347b67bd84212b0e9b",
+    "time": "01 Jan 2027, 15:10",
+    "note": "First build: 4 pages"
+  },
+  "code/2-confirmation.txt": {
+    "hash": "4861741fef6775979fd244c8125cd8ca02eb94771a73a5f578b2a39153391e2f",
+    "time": "01 Jan 2027, 15:14",
+    "note": "First build: 4 pages"
+  },
+  "code/3-booking.txt": {
+    "hash": "530a34046b7333f3d8cfe5cf3a9dee1dc996bf86aaa2a551fe0645f8f68cbc5d",
+    "time": "01 Jan 2027, 15:11",
+    "note": "First build: 4 pages"
+  },
+  "code/4-booking-confirmation.txt": {
+    "hash": "fea94e9c40ee4fe472ded9fb1680f2c373909a04f2bf5515157311504f4577e1",
+    "time": "01 Jan 2027, 15:11",
+    "note": "First build: 4 pages"
+  }
+}

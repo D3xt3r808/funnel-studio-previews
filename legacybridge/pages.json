@@ -1,0 +1,34 @@
+{
+  "name": "LegacyBridge Insurance Solutions (Seth Johnson)",
+  "note": "Copy code gives the version to paste into the GHL custom code element. The preview form doesn't send anything. Images still load from this preview site: 7 to upload to GHL Media before launch.",
+  "pages": [
+    {
+      "title": "1. Opt-in",
+      "status": "Javier's page. Still needed: webhook, first class date.",
+      "live": "",
+      "code": "code/1-optin.txt",
+      "preview": "funnel/v1/"
+    },
+    {
+      "title": "2. Opt-in thank-you",
+      "status": "Our version of Javier's earlier page, needs review. Still needed: first class date (turns on the calendar buttons).",
+      "live": "",
+      "code": "code/2-confirmation.txt",
+      "preview": "funnel/v1/confirmation.html"
+    },
+    {
+      "title": "3. Booking",
+      "status": "Our version of Javier's earlier page, needs review. Still needed: Seth's calendar.",
+      "live": "",
+      "code": "code/3-booking.txt",
+      "preview": "funnel/v1/booking.html"
+    },
+    {
+      "title": "4. Booking confirmation",
+      "status": "Our version of Javier's earlier page, needs review. Nothing missing in the code.",
+      "live": "",
+      "code": "code/4-booking-confirmation.txt",
+      "preview": "funnel/v1/booking-confirmation.html"
+    }
+  ]
+}
