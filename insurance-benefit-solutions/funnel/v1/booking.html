@@ -87,6 +87,7 @@ dialog{width:100vw;margin:auto 0 0;border-radius:1.75rem 1.75rem 0 0}.dh{padding
 .dock{display:block;position:fixed;z-index:20;left:1.25rem;right:1.25rem;bottom:calc(1rem + env(safe-area-inset-bottom));transform:translateY(140%);visibility:hidden;transition:transform .55s var(--ease),visibility 0s .55s}.dock.on{transform:none;visibility:visible;transition:transform .55s var(--ease)}.dock .btn{width:100%}
 .in-top{padding:1.5rem 0 4.5rem}.in-top h1{font-size:clamp(2.375rem,10.6vw,3.625rem);margin-top:1.5rem}.in-top .emb{margin-top:2rem}.cal .btn{width:100%;justify-content:center}}
 .bgCover,.bgCover.bg-fixed{background:#fff!important}
+@media(max-width:860px){.calbox iframe{min-height:40rem}} /* his 47.5rem leaves a blank band under the calendar on phones */
 </style>
 </head>
 <body>
@@ -109,7 +110,7 @@ window.TM = {
   LENGTH_MIN: 60,    // only used for the calendar entry
   WEBHOOK: "",       // GoHighLevel inbound webhook. Empty = safe preview, nothing is sent.
   JOIN_URL: "",      // Zoom link, added to the calendar entry
-  CALENDAR_URL: "",  // GHL calendar widget link (the iframe src)
+  CALENDAR_URL: "https://lc.insurance-benefit-solutions.com/widget/booking/7hzmSMntnncWxzCwltzO",  // GHL calendar widget link (the iframe src)
   ORGS: "", PLANS: "", // Medicare disclaimer counts. The required line prints in every footer once both are set.
   PRIVACY_URL: "", TERMS_URL: "",
   THANKS: "confirmation.html"
@@ -137,7 +138,7 @@ window.TM = {
 </script>
 <script>
 TM.init();
-(function(){if(!TM.CALENDAR_URL)return;var h=document.querySelector('[data-hold]'),f=document.createElement('iframe');f.src=TM.CALENDAR_URL;f.title='Pick a time with Tim';f.id='tm-cal';h.replaceWith(f);
-var s=document.createElement('script');s.src='https://link.msgsndr.com/js/form_embed.js';document.body.appendChild(s);
+(function(){if(!TM.CALENDAR_URL)return;var h=document.querySelector('[data-hold]'),f=document.createElement('iframe');f.src=TM.CALENDAR_URL;f.title='Pick a time with Tim';f.id='7hzmSMntnncWxzCwltzO_1798803112926';f.setAttribute('allow','payment');f.setAttribute('scrolling','no');h.replaceWith(f);
+var s=document.createElement('script');s.src='https://lc.insurance-benefit-solutions.com/js/form_embed.js';document.body.appendChild(s);
 addEventListener('message',function(m){if(m.source!==f.contentWindow)return;var x;try{x=typeof m.data==='string'?m.data:JSON.stringify(m.data)}catch(z){return}if(x&&x.indexOf('msgsndr-booking-complete')>-1)location.href='booking-confirmation.html'})})();
 </script></body></html>

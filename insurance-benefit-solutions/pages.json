@@ -4,7 +4,7 @@
   "pages": [
     {
       "title": "1. Opt-in",
-      "status": "Javier's page. Still needed: webhook. First class date not confirmed: don't paste yet.",
+      "status": "Javier's page. First class date not confirmed: don't paste yet.",
       "live": "",
       "code": "code/1-optin.txt",
       "preview": "funnel/v1/"
@@ -18,7 +18,7 @@
     },
     {
       "title": "3. Booking",
-      "status": "Javier's page. Still needed: Tim's calendar.",
+      "status": "Javier's page. Tim's live calendar: bookings made in the preview are real.",
       "live": "",
       "code": "code/3-booking.txt",
       "preview": "funnel/v1/booking.html"

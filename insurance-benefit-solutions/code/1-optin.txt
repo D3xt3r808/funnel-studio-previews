@@ -189,7 +189,7 @@ window.TM = {
   WEEKLY: true,      // true = rolls to the next Tuesday by itself. false = one class only.
   TZ: "America/New_York",
   LENGTH_MIN: 60,    // only used for the calendar entry
-  WEBHOOK: "",       // GoHighLevel inbound webhook. Empty = safe preview, nothing is sent.
+  WEBHOOK: "https://services.leadconnectorhq.com/hooks/AFcWnP3OjV21Lnt0Psyw/webhook-trigger/7e8ff8dd-cad0-470e-8335-c00dc71609b9",       // GoHighLevel inbound webhook. Empty = safe preview, nothing is sent.
   JOIN_URL: "",      // Zoom link, added to the calendar entry
   CALENDAR_URL: "",  // GHL calendar widget link (the iframe src)
   ORGS: "", PLANS: "", // Medicare disclaimer counts. The required line prints in every footer once both are set.

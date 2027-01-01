@@ -1,8 +1,8 @@
 {
   "code/1-optin.txt": {
-    "hash": "04967b7f31df1d4ddc60c8905076e7565eccd2b7313c7c98453bf6f153670b20",
-    "time": "01 Jan 2027, 13:04",
-    "note": "First version"
+    "hash": "27b55b76cdf4b13545b9f763442a3bed46a5baae4ba682c341d3ed4e30d3b221",
+    "time": "01 Jan 2027, 13:33",
+    "note": "Webhook added to the opt-in, Tim's calendar added to the booking page"
   },
   "code/2-confirmation.txt": {
     "hash": "2fe09daf60ce0c2782dadd325a7adc5a5c6d118dbd33455c766fc3f33479eae3",
@@ -10,9 +10,9 @@
     "note": "First version"
   },
   "code/3-booking.txt": {
-    "hash": "e5af34ef91753c2dc77ece4b38a488258e67676aa6eeb3b846ab0ed5c313a0ba",
-    "time": "01 Jan 2027, 13:04",
-    "note": "First version"
+    "hash": "9f57634a264b1fa2a732ff3d617c65870d42929c3f4360ac312d9edb24d7ccaf",
+    "time": "01 Jan 2027, 13:35",
+    "note": "Webhook added to the opt-in, Tim's calendar added to the booking page"
   },
   "code/4-booking-confirmation.txt": {
     "hash": "0af6e782bf1874d5cdc93640dc3160a1fdb20c941e9b70cb4249fd29146d8699",
