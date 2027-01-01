@@ -4,14 +4,14 @@
   "pages": [
     {
       "title": "1. Opt-in",
-      "status": "Javier's page. Still needed: webhook.",
+      "status": "Javier's page. Still needed: webhook. First class date not confirmed: don't paste yet.",
       "live": "",
       "code": "code/1-optin.txt",
       "preview": "funnel/v1/"
     },
     {
       "title": "2. Opt-in thank-you",
-      "status": "Javier's page. Nothing missing in the code.",
+      "status": "Javier's page. First class date not confirmed: don't paste yet.",
       "live": "",
       "code": "code/2-confirmation.txt",
       "preview": "funnel/v1/confirmation.html"
