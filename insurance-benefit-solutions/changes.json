@@ -1,0 +1,22 @@
+{
+  "code/1-optin.txt": {
+    "hash": "04967b7f31df1d4ddc60c8905076e7565eccd2b7313c7c98453bf6f153670b20",
+    "time": "01 Jan 2027, 13:04",
+    "note": "First version"
+  },
+  "code/2-confirmation.txt": {
+    "hash": "2fe09daf60ce0c2782dadd325a7adc5a5c6d118dbd33455c766fc3f33479eae3",
+    "time": "01 Jan 2027, 13:04",
+    "note": "First version"
+  },
+  "code/3-booking.txt": {
+    "hash": "e5af34ef91753c2dc77ece4b38a488258e67676aa6eeb3b846ab0ed5c313a0ba",
+    "time": "01 Jan 2027, 13:04",
+    "note": "First version"
+  },
+  "code/4-booking-confirmation.txt": {
+    "hash": "0af6e782bf1874d5cdc93640dc3160a1fdb20c941e9b70cb4249fd29146d8699",
+    "time": "01 Jan 2027, 13:04",
+    "note": "First version"
+  }
+}
