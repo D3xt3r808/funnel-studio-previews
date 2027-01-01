@@ -87,9 +87,9 @@ dialog{width:100vw;margin:auto 0 0;border-radius:1.75rem 1.75rem 0 0}.dh{padding
 .dock{display:block;position:fixed;z-index:20;left:1.25rem;right:1.25rem;bottom:calc(1rem + env(safe-area-inset-bottom));transform:translateY(140%);visibility:hidden;transition:transform .55s var(--ease),visibility 0s .55s}.dock.on{transform:none;visibility:visible;transition:transform .55s var(--ease)}.dock .btn{width:100%}
 .in-top{padding:1.5rem 0 4.5rem}.in-top h1{font-size:clamp(2.375rem,10.6vw,3.625rem);margin-top:1.5rem}.in-top .emb{margin-top:2rem}.cal .btn{width:100%;justify-content:center}}
 .bgCover,.bgCover.bg-fixed{background:#fff!important}
-.calbox{padding:12px;overflow:hidden;overflow:clip}.calbox>*{border-radius:0}.calbox iframe{min-height:640px;border-radius:0;margin:0 0 -5px}.calfit{container-type:inline-size}
-@container(min-width:725.5px){.calfit iframe{margin:-16px 0 -21px}}
-@container(min-width:981.5px){.calfit iframe{margin:-64px 0 -21px}}
+.calbox{padding:0;overflow:hidden;overflow:clip}.calbox>*{border-radius:0}.calbox iframe{min-height:640px;border-radius:0;width:calc(100% + 2px);max-width:none;margin:-1px -1px -6px}.calfit{container-type:inline-size}
+@container(min-width:723.5px){.calfit iframe{margin:-17px -1px -22px}}
+@container(min-width:979.5px){.calfit iframe{margin:-65px -1px -22px}}
 </style>
 </head>
 <body>
