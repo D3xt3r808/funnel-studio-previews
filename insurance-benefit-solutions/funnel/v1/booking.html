@@ -87,7 +87,9 @@ dialog{width:100vw;margin:auto 0 0;border-radius:1.75rem 1.75rem 0 0}.dh{padding
 .dock{display:block;position:fixed;z-index:20;left:1.25rem;right:1.25rem;bottom:calc(1rem + env(safe-area-inset-bottom));transform:translateY(140%);visibility:hidden;transition:transform .55s var(--ease),visibility 0s .55s}.dock.on{transform:none;visibility:visible;transition:transform .55s var(--ease)}.dock .btn{width:100%}
 .in-top{padding:1.5rem 0 4.5rem}.in-top h1{font-size:clamp(2.375rem,10.6vw,3.625rem);margin-top:1.5rem}.in-top .emb{margin-top:2rem}.cal .btn{width:100%;justify-content:center}}
 .bgCover,.bgCover.bg-fixed{background:#fff!important}
-@media(max-width:860px){.calbox iframe{min-height:40rem}} /* his 47.5rem leaves a blank band under the calendar on phones */
+.calbox{padding:12px;overflow:hidden;overflow:clip}.calbox>*{border-radius:0}.calbox iframe{min-height:640px;border-radius:0;margin:0 0 -5px}.calfit{container-type:inline-size}
+@container(min-width:725.5px){.calfit iframe{margin:-16px 0 -21px}}
+@container(min-width:981.5px){.calfit iframe{margin:-64px 0 -21px}}
 </style>
 </head>
 <body>
@@ -95,7 +97,7 @@ dialog{width:100vw;margin:auto 0 0;border-radius:1.75rem 1.75rem 0 0}.dh{padding
  <h1>Sit down with Tim. <em>Just you and your questions.</em></h1>
  <p class="sub">Pick a time below. It costs nothing, and <b>you don't have to choose a plan.</b></p>
  <div class="chip"><img src="assets/tim-chip.webp" width="320" height="320" alt="Tim McCabe"><span><b>Tim McCabe</b>Insurance Benefit Solutions</span></div>
- <div class="calbox"><div class="hold" data-hold><h3>Tim's calendar goes here</h3><span>Waiting on his booking link</span></div></div>
+ <div class="calbox"><div class="calfit"><div class="hold" data-hold><h3>Tim's calendar goes here</h3><span>Waiting on his booking link</span></div></div></div>
 </div></section></main><footer><div class="wrap"><img src="assets/logo.svg" width="212" height="182" alt="Insurance Benefit Solutions" loading="lazy"><div>
 <p>Insurance Benefit Solutions is a private insurance agency. It is not connected with or endorsed by the U.S. government or the federal Medicare program. This class is an educational event. No specific plans or plan benefits are presented.</p>
 <p data-tpmo hidden></p><p data-legal hidden></p>

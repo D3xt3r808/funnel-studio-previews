@@ -10,9 +10,9 @@
     "note": "Images load from GHL Media, opt-in redirects to the live thank-you URL"
   },
   "code/3-booking.txt": {
-    "hash": "19396e474af27f1b927c16a64d22cf78a0ccc96f4d804d80a1f789a63c52885e",
-    "time": "01 Jan 2027, 14:07",
-    "note": "Images load from GHL Media, opt-in redirects to the live thank-you URL"
+    "hash": "103ae689897b232ecaae386e4000a22582da6b73adaf9a5c09e80260cef810ee",
+    "time": "01 Jan 2027, 14:25",
+    "note": "Calendar padding: equal gap on all sides"
   },
   "code/4-booking-confirmation.txt": {
     "hash": "dedfd8b8c9cadbe78bb28190875f2575a6c8bb8b476e5c0c8713180010c9ef2c",

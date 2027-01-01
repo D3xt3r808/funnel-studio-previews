@@ -4,7 +4,7 @@
   "pages": [
     {
       "title": "1. Opt-in",
-      "status": "Javier's page. Re-paste now: the live page has no webhook. First class date not confirmed yet.",
+      "status": "Javier's page. First class date not confirmed yet.",
       "live": "https://info.insurance-benefit-solutions.com/opt-in-page",
       "code": "code/1-optin.txt",
       "preview": "funnel/v1/"
@@ -19,7 +19,7 @@
     {
       "title": "3. Booking",
       "status": "Javier's page. Tim's live calendar: bookings made in the preview are real.",
-      "live": "https://info.insurance-benefit-solutions.com/booking-page",
+      "live": "https://info.insurance-benefit-solutions.com/booking-page-page",
       "code": "code/3-booking.txt",
       "preview": "funnel/v1/booking.html"
     },
