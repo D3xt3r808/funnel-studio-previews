@@ -1,32 +1,32 @@
 {
   "name": "Insurance Benefit Solutions (Tim McCabe)",
-  "note": "Copy code gives the version to paste into the GHL custom code element. The preview form doesn't send anything. Images still load from this preview site: 9 to upload to GHL Media before launch.",
+  "note": "Copy code gives the version to paste into the GHL custom code element. The preview form doesn't send anything.",
   "pages": [
     {
       "title": "1. Opt-in",
-      "status": "Javier's page. First class date not confirmed: don't paste yet.",
-      "live": "",
+      "status": "Javier's page. Re-paste now: the live page has no webhook. First class date not confirmed yet.",
+      "live": "https://info.insurance-benefit-solutions.com/opt-in-page",
       "code": "code/1-optin.txt",
       "preview": "funnel/v1/"
     },
     {
       "title": "2. Opt-in thank-you",
-      "status": "Javier's page. First class date not confirmed: don't paste yet.",
-      "live": "",
+      "status": "Javier's page. First class date not confirmed yet.",
+      "live": "https://info.insurance-benefit-solutions.com/opt-in-thank-you-page",
       "code": "code/2-confirmation.txt",
       "preview": "funnel/v1/confirmation.html"
     },
     {
       "title": "3. Booking",
       "status": "Javier's page. Tim's live calendar: bookings made in the preview are real.",
-      "live": "",
+      "live": "https://info.insurance-benefit-solutions.com/booking-page",
       "code": "code/3-booking.txt",
       "preview": "funnel/v1/booking.html"
     },
     {
       "title": "4. Booking confirmation",
       "status": "Javier's page. Nothing missing in the code.",
-      "live": "",
+      "live": "https://info.insurance-benefit-solutions.com/booking-confirmation-page",
       "code": "code/4-booking-confirmation.txt",
       "preview": "funnel/v1/booking-confirmation.html"
     }

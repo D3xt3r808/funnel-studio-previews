@@ -1,22 +1,22 @@
 {
   "code/1-optin.txt": {
-    "hash": "27b55b76cdf4b13545b9f763442a3bed46a5baae4ba682c341d3ed4e30d3b221",
-    "time": "01 Jan 2027, 13:33",
-    "note": "Webhook added to the opt-in, Tim's calendar added to the booking page"
+    "hash": "8e321401f804fe628866d9d71cdfebc0a95e6a691ce65f1c9e5555e9984e2d3e",
+    "time": "01 Jan 2027, 14:07",
+    "note": "Images load from GHL Media, opt-in redirects to the live thank-you URL"
   },
   "code/2-confirmation.txt": {
-    "hash": "2fe09daf60ce0c2782dadd325a7adc5a5c6d118dbd33455c766fc3f33479eae3",
-    "time": "01 Jan 2027, 13:04",
-    "note": "First version"
+    "hash": "9d17a15af65fe057495f15ab645f9ebbdbeeeaf1807514e622ab3c60cdddc9fb",
+    "time": "01 Jan 2027, 14:07",
+    "note": "Images load from GHL Media, opt-in redirects to the live thank-you URL"
   },
   "code/3-booking.txt": {
-    "hash": "9f57634a264b1fa2a732ff3d617c65870d42929c3f4360ac312d9edb24d7ccaf",
-    "time": "01 Jan 2027, 13:35",
-    "note": "Webhook added to the opt-in, Tim's calendar added to the booking page"
+    "hash": "19396e474af27f1b927c16a64d22cf78a0ccc96f4d804d80a1f789a63c52885e",
+    "time": "01 Jan 2027, 14:07",
+    "note": "Images load from GHL Media, opt-in redirects to the live thank-you URL"
   },
   "code/4-booking-confirmation.txt": {
-    "hash": "0af6e782bf1874d5cdc93640dc3160a1fdb20c941e9b70cb4249fd29146d8699",
-    "time": "01 Jan 2027, 13:04",
-    "note": "First version"
+    "hash": "dedfd8b8c9cadbe78bb28190875f2575a6c8bb8b476e5c0c8713180010c9ef2c",
+    "time": "01 Jan 2027, 14:07",
+    "note": "Images load from GHL Media, opt-in redirects to the live thank-you URL"
   }
 }

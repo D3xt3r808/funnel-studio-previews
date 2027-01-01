@@ -8,7 +8,7 @@
 <meta name="description" content="Your one-on-one with Tim McCabe is booked.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#F3F2FC">
-<link rel="icon" href="https://d3xt3r808.github.io/funnel-studio-previews/insurance-benefit-solutions/funnel/v1/assets/favicon.svg">
+<link rel="icon" href="https://files.leadconnectorhq.com/file/6b379450334653cb6242bb57/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,600..900;1,700..900&family=Red+Hat+Text:wght@400..700&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#1B1A4B;--blue:#2A3FE8;--lav:#F3F2FC;--badge:#DEE3FB;--body:#41445F;--line:#DCDDEE;--sky:#66A1D0;--violet:#968DC7;--ease:cubic-bezier(.22,.8,.24,1);--d:"Red Hat Display",system-ui,sans-serif;--t:"Red Hat Text",system-ui,sans-serif}
@@ -94,11 +94,11 @@ html body{line-height:1.55!important}
 </style>
 </head>
 <body>
-<main><section class="in-top" style="min-height:70svh"><div class="wrap"><img class="logo" src="https://d3xt3r808.github.io/funnel-studio-previews/insurance-benefit-solutions/funnel/v1/assets/logo.svg" width="212" height="182" alt="Insurance Benefit Solutions">
+<main><section class="in-top" style="min-height:70svh"><div class="wrap"><img class="logo" src="https://files.leadconnectorhq.com/file/6b379450dd7b2c77d148d8d6/logo.svg" width="212" height="182" alt="Insurance Benefit Solutions">
  <h1>You're booked. <em>Tim will take it from here.</em></h1>
  <p class="sub">Your time is in the confirmation we just sent. Have these next to you when you talk.</p>
  <div class="calbox" style="max-width:40rem;padding:2.125rem 2.25rem;text-align:left"><ul class="ck"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Your Medicare card, if you have one</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>The coverage you have now, and when it ends</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>The doctors you want to keep</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>The prescriptions you take, with the doses</span></li></ul></div>
-</div></section></main><footer><div class="wrap"><img src="https://d3xt3r808.github.io/funnel-studio-previews/insurance-benefit-solutions/funnel/v1/assets/logo.svg" width="212" height="182" alt="Insurance Benefit Solutions" loading="lazy"><div>
+</div></section></main><footer><div class="wrap"><img src="https://files.leadconnectorhq.com/file/6b379450dd7b2c77d148d8d6/logo.svg" width="212" height="182" alt="Insurance Benefit Solutions" loading="lazy"><div>
 <p>Insurance Benefit Solutions is a private insurance agency. It is not connected with or endorsed by the U.S. government or the federal Medicare program. This class is an educational event. No specific plans or plan benefits are presented.</p>
 <p data-tpmo hidden></p><p data-legal hidden></p>
 <p>&copy; <span data-year>2027</span> Insurance Benefit Solutions. All rights reserved.</p></div></div></footer>
@@ -115,7 +115,7 @@ window.TM = {
   CALENDAR_URL: "",  // GHL calendar widget link (the iframe src)
   ORGS: "", PLANS: "", // Medicare disclaimer counts. The required line prints in every footer once both are set.
   PRIVACY_URL: "", TERMS_URL: "",
-  THANKS: "/opt-in-thank-you-page"
+  THANKS: "https://info.insurance-benefit-solutions.com/opt-in-thank-you-page"
 };
 (function(){
   var L=window.TM,d=document;
