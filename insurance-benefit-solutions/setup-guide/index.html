@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- SPEC: header (title, intro, progress, Light/Dark) > phase chips (sticky) > one section per phase: note, then checklist cards (checkbox saved in this browser, flag badge, click path, Copy for exact strings, Blocks/Why lines). Dark by default, phone-first. -->
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tim McCabe / Insurance Benefit Solutions: webinar setup</title>
+<style>
+:root{color-scheme:dark;--bg:#0f141b;--card:#161d27;--ink:#e8edf3;--soft:#a3afbd;--line:#334050;--go:#2f6bdd;--link:#8ab4ff;--ring:#f4b41a;--ok:#3fb27f;--warn:#f4b41a;--qa:#e0605a}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--card:#f6f8fa;--ink:#14202e;--soft:#566272;--line:#d9dee5;--go:#1450c8;--link:#1450c8;--ring:#b35c00;--ok:#1d7a4f;--warn:#9a6200;--qa:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header,main{max-width:860px;margin:0 auto;padding:24px 16px 0}
+h1{margin:0;font-size:clamp(26px,6vw,34px);line-height:1.1}
+header p{margin:8px 0 0;color:var(--soft)}
+.top{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+button{font:600 15px/1 inherit;font-family:inherit;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+button.cp{background:var(--go);border-color:var(--go);color:#fff;min-height:40px}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.prog{margin-top:16px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--ok)}
+.count{margin:6px 0 0;color:var(--soft);font-size:14px}
+nav{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line);margin-top:14px}
+nav div{max-width:860px;margin:0 auto;padding:8px 16px;display:flex;gap:8px;overflow-x:auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:14px}
+nav a.done{border-color:var(--ok);color:var(--ok)}
+section{margin:30px 0}
+h2{margin:0;font-size:22px;line-height:1.2}
+.time{color:var(--soft);font-size:14px;margin:2px 0 0}
+.note{margin:12px 0 0;padding:10px 12px;border-left:3px solid var(--warn);background:var(--card);border-radius:0 6px 6px 0}
+ol{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+li.on{border-color:var(--ok);opacity:.72}
+label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-weight:600}
+input[type=checkbox]{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--ok)}
+.flag{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:2px}
+.f-CONFIRM{color:var(--warn);border:1px solid var(--warn)}.f-QA{color:var(--qa);border:1px solid var(--qa)}.f-DONE{color:var(--ok);border:1px solid var(--ok)}
+.d{margin:6px 0 0 34px;overflow-wrap:anywhere}
+.d.s{color:var(--soft);font-size:14px}
+.cpr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 0 34px}
+code{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:4px 6px;overflow-wrap:anywhere}
+a{color:var(--link)}
+footer{max-width:860px;margin:30px auto 40px;padding:0 16px;color:var(--soft);font-size:14px}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--go);color:#fff;padding:10px 16px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="top"><h1>Tim McCabe / Insurance Benefit Solutions: webinar setup</h1><button id="theme" type="button">Light</button></div>
+<p>Build order for the funnel pages, the class workflow and the booking calendar. David clicks; GHL is read-only for Claude. Phase 0 clears every blocker first, so no later step sends you back.</p>
+<p><a href="https://d3xt3r808.github.io/funnel-studio-previews/insurance-benefit-solutions/">Funnel pages</a> · <a href="https://claude.ai/artifact/Vi6i8nxx3me5RGN78ThtLS">Reminder copy</a> · Ticks save on this device only.</p>
+<div class="prog"><i id="bar"></i></div><p class="count" id="count"></p>
+</header>
+<nav><div id="chips"></div></nav>
+<main id="main"></main>
+<footer><button id="reset" type="button">Clear my ticks</button></footer>
+<div id="toast" role="status"></div>
+<script>
+{
+const D = [{"id": "p0", "name": "Phase 0", "title": "Knock these out first", "time": "about 15 min, then waiting on answers", "note": "Each item blocks a later step. Send the questions in one go, then start S1 while you wait.", "items": [{"t": "First class date", "flag": "CONFIRM", "how": "Ask Javier. His pages start from Tuesday, January 5 at 7 PM Eastern and roll to the next Tuesday by themselves.", "blocks": "launch, S3 event start time", "why": "If the first class is later, the pages already show a class that isn't happening. Send Claude the date before pasting pages 1 and 2."}, {"t": "Zoom link", "how": "One link that works every week.", "blocks": "S1 custom value and trigger link, every day-of message"}, {"t": "Who marks people as attended", "flag": "CONFIRM", "how": "Ask Javier. Options: use the trigger link in M3, M4 and M5 too, or tag from the Zoom attendee list after class.", "blocks": "S3, everything after the class", "why": "'attended' decides which messages they get next. M3, M4 and M5 use the plain Zoom link, so someone who joins from those isn't tagged and gets 'We missed you' after coming."}, {"t": "One-on-one: phone or video, hours, days, length", "how": "Ask Tim.", "blocks": "S4 calendar and message B3", "why": "Javier's booking messages never say how to join. Phone works as it is. Video needs a join line in B3."}, {"t": "Check A2P status", "how": "Settings > Phone Numbers / Trust Center.", "blocks": "S5 test", "why": "Texts only send once A2P is approved. Until then only emails go out."}, {"t": "Sending email address and domain", "how": "Ask Tim which one he uses.", "blocks": "S5 test"}, {"t": "Medicare plan disclaimer: number of organizations and plans", "how": "Ask Tim. Send Claude both numbers and the line appears in every page footer.", "blocks": "launch", "why": "Don't guess these numbers. Until they're in, the line stays hidden."}, {"t": "Privacy Policy and Terms links", "how": "Ask Tim. Send them to Claude: they go in the page footers.", "blocks": "A2P, launch"}, {"t": "Audit what is already in his account", "how": "Workflows, pipelines, tags, custom values, calendars, domains. Change nothing that isn't ours. Send Claude a screenshot of the custom values.", "why": "The copy uses the standard TRIG keys. If his are named differently, the links print blank."}, {"t": "Create the TRIG folder", "how": "Automation > Workflows > Create folder 'TRIG'. Custom values go in a TRIG folder too.", "blocks": "everything you create"}]}, {"id": "s1", "name": "S1", "title": "Images, custom values, trigger link, tags", "time": "about 20 min", "note": "Create these BEFORE pasting copy: the editor can only insert merge fields and trigger links that already exist.", "items": [{"t": "Upload the 9 page images to Media", "how": "Folder: 26_Tim_McCabe_Webinar_Funnel > pages > site > assets. All files except logo-white.svg. Then send Claude the links.", "blocks": "launch", "why": "Until then the pages load images from the preview site."}, {"t": "Upload the calendar headshot", "how": "assets/tim-calendar-180x180.png"}, {"t": "Custom value: Webinar Zoom Link", "how": "Value = the join link from Phase 0. Key:", "copy": "{{custom_values.webinar_zoom_link}}"}, {"t": "Custom value: Booking Link", "how": "Value = the live booking page URL from S2. Key:", "copy": "{{custom_values.booking_link}}", "why": "7 messages send a blank link without it."}, {"t": "No day or time values needed", "how": "'Tuesday' and '7 PM EST' are typed into the copy."}, {"t": "Trigger link: Webinar Join Link", "how": "Marketing > Trigger Links > Add Link. URL:", "copy": "{{custom_values.webinar_zoom_link}}", "why": "The custom value holds the URL, the trigger link points at it, so clicks are tracked."}, {"t": "Tags: webinar opt-in, attended, Booked", "how": "Settings > Tags (or let the workflows create them)."}]}, {"id": "s2", "name": "S2", "title": "Funnel pages + intake workflow", "time": "about 25 min", "note": "Code and previews for every page: https://d3xt3r808.github.io/funnel-studio-previews/insurance-benefit-solutions/", "items": [{"t": "Create the funnel with 4 steps", "how": "Paths: /opt-in-page, /opt-in-thank-you-page, /booking-page, /booking-confirmation-page. If GHL changes a path, tell Claude before you paste.", "why": "The opt-in sends people to the thank-you path. A changed path is a broken page."}, {"t": "Pipeline: Webinar Pipeline", "how": "Settings > Pipelines > Create. Stages in order: New Signup, Attended, Not Attended, Booked Appointment, No-Show, Sold."}, {"t": "Intake workflow: Webinar Registration - Intake (Inbound Webhook)", "how": "In TRIG. Trigger: Inbound Webhook. Copy its URL and send it to Claude.", "blocks": "page 1"}, {"t": "Paste each page's code", "how": "After Claude adds the webhook. One custom code element per step, nothing else on the page. No padding changes needed."}, {"t": "Send one opt-in, then map the fields", "how": "Create/Update Contact: full_name, first_name, last_name, phone, email. Then Add Tag 'webinar opt-in'.", "why": "The form has no ZIP field, so there is no postal code to map."}]}, {"id": "s3", "name": "S3", "title": "Class workflow", "time": "2 sprints, about 45 min", "note": "Tim's flow is not the usual 3-week ladder. Everyone gets Week 1. Then people who came get 5 follow-ups. People who missed it get ONE more class, then it ends.", "items": [{"t": "Copy in the weekly webinar template, rename, move to TRIG", "how": "Descriptive title, no client name, e.g. 'Weekly Webinar - SMS & Email'."}, {"t": "Trigger: Contact Tag Added = webinar opt-in"}, {"t": "First actions: Create/Update Opportunity", "how": "Webinar Pipeline > New Signup."}, {"t": "Set and label the event start time", "how": "Tuesday 7 PM Eastern (America/New_York). Check the account time zone first."}, {"t": "Paste Week 1, node by node", "how": "Copy buttons: https://claude.ai/artifact/Vi6i8nxx3me5RGN78ThtLS#before. S0 instant > M1 4 days out > M2 1 day out > M3 morning > M4 3 hours > M5 1 hour > M6 10 min before > LIVE at the start (text only: add a wait until the event start) > M7 5 min INTO the class. In M6, LIVE and M7 insert the trigger link from the Trigger Links menu."}, {"t": "QA every Week 1 email link BEFORE you copy anything", "flag": "QA", "how": "Open M3, M4, M5, M6 and M7. Check: (1) it is a real hyperlink; (2) it points at the Zoom value or the trigger link; (3) 'Open in new tab' is set. Send yourself a test email.", "why": "Fix it here once. The second week inherits whatever Week 1 has."}, {"t": "Branch after class: tag 'attended' or not", "how": "Attended > stage Attended. Not attended > stage Not Attended. The template labelled both 'Not Attended'."}, {"t": "Attended branch: A1 to A5", "how": "https://claude.ai/artifact/Vi6i8nxx3me5RGN78ThtLS#attended. A1 email that night > A2 text next morning > A3 email after 2 days > A4 text after 5 days > A5 email after 9 days > end."}, {"t": "Missed branch: N1, then one more class", "how": "https://claude.ai/artifact/Vi6i8nxx3me5RGN78ThtLS#missed. N1 text next morning, email later that day > N2 1 day before the next class > M3 to M7 again > check 'attended'. Came: go to A1. Missed again: N3, then end."}, {"t": "Ask Javier: do M3 to M7 run again in the second week?", "flag": "CONFIRM", "why": "His doc gives a new 1-day-out message (N2) and nothing for the day itself, so the day-of messages have to repeat."}, {"t": "Delete the template's Week 3 and stray 99-day waits", "how": "There is no copy for a third week."}, {"t": "Keep 'stop on response' OFF", "why": "A3 asks people to hit reply. A reply must not cancel their other messages. Check that Tim gets notified of replies."}, {"t": "Webinar - Attended Tag workflow", "how": "In TRIG. Trigger: Trigger Link Clicked = Webinar Join Link. Action: Add Tag 'attended'. Add whatever you agreed in Phase 0.", "blocks": "both branches"}]}, {"id": "s4", "name": "S4", "title": "Booking calendar + booking messages", "time": "about 25 min", "note": "Make a NEW calendar for this funnel. Don't reuse one that his website books into.", "items": [{"t": "Create the calendar", "how": "Name:", "copy": "Medicare Call with Tim"}, {"t": "Assigned user: Tim"}, {"t": "Booking window: 7 days", "why": "Chris 2026-11-12. Build_Standards says 4 days max; Chris's correction is later."}, {"t": "Buffer 15 min, minimum notice 3 hours", "why": "Build_Standards."}, {"t": "Slot length, hours, days, meeting location", "how": "From Phase 0. I2 prints the meeting location to Tim, so set it."}, {"t": "Description with Tim's headshot (180x180)", "how": "Paste:", "copy": "Sit down one-on-one with Tim to go over your sign-up dates, your doctors and your prescriptions. It costs nothing, and you don't have to choose a plan."}, {"t": "Primary color", "copy": "#2A3FE8"}, {"t": "Redirect after booking", "how": "To the full URL of the booking confirmation page."}, {"t": "Send Claude the calendar embed code", "how": "Claude adds it to page 3, then you re-paste page 3.", "blocks": "page 3"}, {"t": "Workflow: Booked Appointment - Reminders", "how": "Trigger: Appointment Status = Confirmed, on this calendar. Add tag 'Booked' > stage Booked Appointment > remove from the class workflow > B1 > I1 to Tim > wait until 1 day before: B2 > wait until 1 hour before: B3, then I2 to Tim. 'Stop on response' OFF. Copy: https://claude.ai/artifact/Vi6i8nxx3me5RGN78ThtLS#booked", "why": "Without 'remove from workflow', people who booked keep getting 'pick a time'."}, {"t": "Workflow: Missed Call - Follow-Up", "how": "Trigger: Appointment Status = No Show, on this calendar. Stage No-Show > B4 text > next morning: B4 email.", "flag": "CONFIRM", "why": "Javier wants the text 20 minutes after the missed call. It only goes out once Tim marks the call No Show. Tim has to know that. Also check the reschedule link still works after a no-show."}]}, {"id": "s5", "name": "S5", "title": "Test before anyone real goes in", "time": "about 25 min", "items": [{"t": "Write the oops message first", "how": "Short: sorry, the correct time, what happens next (SOP section D)."}, {"t": "Opt in 3 separate times", "how": "RIG's definition of done. Use the live page. Check: contact made, tag added, S0 arrives with no {{ }} showing, New Signup stage, waiting at the event-time step.", "flag": "QA"}, {"t": "Test both branches", "how": "One test contact with the 'attended' tag, one without. The first gets A1. The second gets N1, not both.", "flag": "QA"}, {"t": "Make one test booking, then reschedule it, then mark it No Show", "how": "Check the confirmation page, B1, I1 to Tim, the day and time zone in the text, and B4.", "flag": "QA"}, {"t": "Late-registrant check", "how": "Someone who signs up 2 hours before class must not get the 4-day, 1-day and morning messages all at once. If they do, tell Chris.", "flag": "QA"}, {"t": "Before March 14: change EST", "how": "The copy has '7 PM EST' typed in. The pages switch to EDT by themselves. Ask Javier if '7 PM ET' is fine everywhere."}, {"t": "Hand to Chris for the second copy review inside the build"}]}];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY = "insurance-benefit-solutions-setup-guide";
+let st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+document.getElementById("chips").innerHTML = D.map(p => `<a href="#${p.id}" id="c-${p.id}">${esc(p.name)}</a>`).join("");
+document.getElementById("main").innerHTML = D.map(p => `<section id="${p.id}"><h2>${esc(p.name)}: ${esc(p.title)}</h2>${p.time ? `<p class="time">${esc(p.time)}</p>` : ""}${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}<ol>${p.items.map((it, i) => {
+  const id = p.id + "-" + i;
+  return `<li id="li-${id}"><label><input type="checkbox" data-id="${id}">${esc(it.t)}${it.flag ? `<span class="flag f-${it.flag}">${it.flag}</span>` : ""}</label>
+  ${it.how ? `<p class="d">${esc(it.how)}</p>` : ""}
+  ${it.copy ? `<div class="cpr"><code>${esc(it.copy)}</code><button class="cp" type="button" data-copy="${esc(it.copy)}">Copy</button></div>` : ""}
+  ${it.blocks ? `<p class="d s">Blocks: ${esc(it.blocks)}</p>` : ""}${it.why ? `<p class="d s">${esc(it.why)}</p>` : ""}</li>`;
+}).join("")}</ol></section>`).join("");
+const all = D.flatMap(p => p.items.map((it, i) => ({id: p.id + "-" + i, p: p.id, done: it.flag === "DONE"})));
+all.forEach(x => { if (!(x.id in st) && x.done) st[x.id] = true; });
+function paint() {
+  all.forEach(x => { const on = !!st[x.id]; document.querySelector(`[data-id="${x.id}"]`).checked = on; document.getElementById("li-" + x.id).classList.toggle("on", on); });
+  D.forEach(p => document.getElementById("c-" + p.id).classList.toggle("done", all.filter(x => x.p === p.id).every(x => st[x.id])));
+  const n = all.filter(x => st[x.id]).length;
+  document.getElementById("count").textContent = n + " of " + all.length + " done";
+  document.getElementById("bar").style.width = (100 * n / all.length) + "%";
+}
+document.addEventListener("change", e => { const id = e.target.dataset.id; if (!id) return; st[id] = e.target.checked; save(); paint(); });
+const toast = m => { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 1400); };
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-copy]"); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.copy); toast("Copied"); } catch (x) { toast("Copy blocked: select the text"); }
+});
+document.getElementById("reset").addEventListener("click", () => { st = {}; save(); paint(); });
+const root = document.documentElement, tb = document.getElementById("theme");
+const setTheme = t => { if (t === "light") root.dataset.theme = "light"; else delete root.dataset.theme; tb.textContent = t === "light" ? "Dark" : "Light"; try { localStorage.setItem(KEY + "-theme", t); } catch (e) {} };
+let th = "dark"; try { th = localStorage.getItem(KEY + "-theme") || "dark"; } catch (e) {}
+setTheme(th); tb.addEventListener("click", () => setTheme(root.dataset.theme === "light" ? "dark" : "light"));
+paint();
+}
+</script>
+</body>
+</html>
